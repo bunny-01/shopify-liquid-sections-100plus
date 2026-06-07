@@ -1,0 +1,203 @@
+{% stylesheet %}
+.best-wrap {
+  padding: 22px;
+  background: #ffffff;
+  border-radius: 18px;
+  margin: 10px;
+  color: #111;
+}
+
+.best-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.best-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.best-badge {
+  font-size: 11px;
+  background: #ffcc00;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  color: #000;
+}
+
+.best-sub {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-bottom: 15px;
+}
+
+.best-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.best-card {
+  border: 1px solid #eee;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  transition: 0.25s;
+  position: relative;
+}
+
+.best-card:hover {
+  transform: translateY(-3px);
+  border-color: #111;
+}
+
+.best-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.best-info {
+  padding: 10px;
+}
+
+.best-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.best-price {
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 800;
+}
+
+.best-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  background: #111;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.best-ribbon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.best-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px;
+  border: none;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.best-btn:hover {
+  background: #000;
+}
+
+@media(min-width:768px){
+  .best-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="best-wrap">
+
+  <div class="best-header">
+    <div class="best-title">{{ section.settings.title }}</div>
+    <div class="best-badge">{{ section.settings.badge }}</div>
+  </div>
+
+  <div class="best-sub">{{ section.settings.subtitle }}</div>
+
+  <div class="best-grid">
+    {% for block in section.blocks %}
+      <div class="best-card">
+
+        <div class="best-ribbon">BEST SELLER</div>
+
+        <img class="best-img" src="{{ block.settings.image | img_url: '600x' }}">
+
+        <div class="best-info">
+          <div class="best-name">{{ block.settings.name }}</div>
+          <div class="best-price">₹{{ block.settings.price }}</div>
+          <div class="best-tag">Verified Purchase</div>
+
+          <button class="best-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Best Sellers Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Best Sellers",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "TOP PICKS",
+      "label": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Most trusted and loved sarees by customers",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Buy Now",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "price", "label": "Price" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Best Sellers Grid"
+    }
+  ]
+}
+{% endschema %}

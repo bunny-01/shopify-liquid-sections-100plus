@@ -1,0 +1,230 @@
+{% stylesheet %}
+.designer-section {
+  padding: 26px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 22px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.designer-glow {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255,215,0,0.18), transparent);
+  filter: blur(50px);
+}
+
+.designer-header {
+  margin-bottom: 18px;
+}
+
+.designer-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.designer-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.designer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.designer-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.designer-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+}
+
+.designer-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.designer-content {
+  padding: 14px;
+}
+
+.designer-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.designer-label {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+.designer-price {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #d4af37;
+}
+
+.designer-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+.designer-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.designer-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .designer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="designer-section">
+
+  <div class="designer-glow"></div>
+
+  <div class="designer-header">
+    <div class="designer-title">{{ section.settings.title }}</div>
+    <div class="designer-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="designer-grid">
+
+    {% for block in section.blocks %}
+      <div class="designer-card">
+
+        {% if block.settings.product != blank %}
+          <img class="designer-image" src="{{ block.settings.product.featured_image | img_url: '900x' }}">
+          <div class="designer-content">
+            <div class="designer-name">{{ block.settings.product.title }}</div>
+            <div class="designer-price">{{ block.settings.product.price | money }}</div>
+          </div>
+        {% else %}
+          <img class="designer-image" src="{{ block.settings.image | img_url: '900x' }}">
+          <div class="designer-content">
+            <div class="designer-name">{{ block.settings.name }}</div>
+            <div class="designer-price">{{ block.settings.price }}</div>
+          </div>
+        {% endif %}
+
+        <div class="designer-content">
+          <div class="designer-label">{{ block.settings.label }}</div>
+          <div class="designer-badge">{{ block.settings.badge }}</div>
+          <button class="designer-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Designer Saree Spotlight PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Designer Spotlight",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Exclusive runway-inspired designer drops",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "View Designer Drop",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Designer Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fallback Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Designer Label"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge (New Drop / Limited / Exclusive)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Designer Saree Spotlight PRO"
+    }
+  ]
+}
+{% endschema %}

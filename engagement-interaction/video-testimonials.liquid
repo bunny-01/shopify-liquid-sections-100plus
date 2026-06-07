@@ -1,0 +1,151 @@
+{% stylesheet %}
+.vt-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.vt-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.vt-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.vt-grid {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin-top: 18px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vt-card {
+  min-width: 280px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  scroll-snap-align: start;
+}
+
+.vt-video {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background: #000;
+}
+
+.vt-info {
+  padding: 12px;
+}
+
+.vt-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.vt-tag {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.vt-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+{% endstylesheet %}
+
+<div class="vt-section">
+
+  <div class="vt-title">{{ section.settings.title }}</div>
+  <div class="vt-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="vt-grid">
+
+    {% for block in section.blocks %}
+
+      <div class="vt-card">
+
+        {% if block.settings.video != blank %}
+          <video class="vt-video" controls>
+            <source src="{{ block.settings.video }}" type="video/mp4">
+          </video>
+        {% endif %}
+
+        <div class="vt-info">
+          <div class="vt-name">{{ block.settings.name }}</div>
+          <div class="vt-tag">{{ block.settings.tag }}</div>
+          <div class="vt-badge">VERIFIED VIDEO REVIEW</div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Video Testimonials PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Customer Video Reviews",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Real people sharing real experiences",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video Testimonial",
+      "settings": [
+        {
+          "type": "url",
+          "id": "video",
+          "label": "Video URL (MP4)"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tagline"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Video Testimonials PRO"
+    }
+  ]
+}
+{% endschema %}

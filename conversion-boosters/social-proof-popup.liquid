@@ -1,0 +1,91 @@
+{% stylesheet %}
+.sp-popup {
+  position: fixed;
+  bottom: 90px;
+  left: 12px;
+  max-width: 280px;
+  background: rgba(20,20,20,0.95);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 12px;
+  display: none;
+  z-index: 9999;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: slideIn 0.4s ease;
+}
+
+.sp-title {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sp-sub {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.sp-dot {
+  width: 8px;
+  height: 8px;
+  background: #00ff88;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+{% endstylesheet %}
+
+<div class="sp-popup" id="spPopup">
+
+  <div class="sp-title">
+    <span class="sp-dot"></span>
+    <span id="sp-name">Someone</span> just bought this
+  </div>
+
+  <div class="sp-sub" id="sp-location">
+    Near your area
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const names = ["Aarti", "Neha", "Priya", "Riya", "Meera", "Kavya", "Sana"];
+  const cities = ["Surat", "Mumbai", "Ahmedabad", "Delhi", "Jaipur", "Pune"];
+
+  function showPopup() {
+    const name = names[Math.floor(Math.random() * names.length)];
+    const city = cities[Math.floor(Math.random() * cities.length)];
+
+    document.getElementById("sp-name").innerText = name;
+    document.getElementById("sp-location").innerText = "Recently purchased from " + city;
+
+    const popup = document.getElementById("spPopup");
+    popup.style.display = "block";
+
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 4000);
+  }
+
+  setInterval(showPopup, 8000);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Social Proof Popup PRO",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Social Proof Popup PRO"
+    }
+  ]
+}
+{% endschema %}

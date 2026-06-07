@@ -1,0 +1,174 @@
+{% stylesheet %}
+.craft-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #f7f7f7, #ffffff);
+  border-radius: 22px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.craft-header {
+  margin-bottom: 18px;
+}
+
+.craft-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.craft-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.craft-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eee;
+  padding: 14px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.craft-card:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.craft-step {
+  font-size: 11px;
+  font-weight: 900;
+  color: #d4af37;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.craft-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.craft-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.craft-line {
+  height: 1px;
+  background: #eee;
+  margin: 12px 0;
+}
+
+.craft-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .craft-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="craft-section">
+
+  <div class="craft-header">
+    <div class="craft-title">{{ section.settings.title }}</div>
+    <div class="craft-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="craft-grid">
+
+    {% for block in section.blocks %}
+      <div class="craft-card">
+
+        <div class="craft-step">{{ block.settings.step }}</div>
+
+        <div class="craft-name">{{ block.settings.title }}</div>
+
+        <div class="craft-desc">{{ block.settings.description }}</div>
+
+        <div class="craft-line"></div>
+
+        <button class="craft-btn">{{ section.settings.button_text }}</button>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Craftsmanship Showcase PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Craftsmanship Process",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "How every saree is carefully handcrafted",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Explore Process",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step",
+          "label": "Step Label (e.g. STEP 1)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step Description"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Craftsmanship Showcase PRO"
+    }
+  ]
+}
+{% endschema %} 

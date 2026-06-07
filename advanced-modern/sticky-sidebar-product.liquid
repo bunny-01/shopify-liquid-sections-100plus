@@ -1,0 +1,98 @@
+{% stylesheet %}
+.ss-wrapper {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.ss-product {
+  flex: 2;
+}
+
+.ss-sidebar {
+  flex: 1;
+  position: sticky;
+  top: 20px;
+  background: #0b0b0b;
+  color: #fff;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ss-title {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.ss-price {
+  font-size: 18px;
+  margin-top: 10px;
+  color: #d4af37;
+  font-weight: 900;
+}
+
+.ss-desc {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 10px;
+}
+
+.ss-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #d4af37;
+  border: none;
+  font-weight: 900;
+  cursor: pointer;
+  border-radius: 10px;
+  color: #000;
+}
+
+.ss-meta {
+  margin-top: 12px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+@media(max-width:768px){
+  .ss-wrapper {
+    flex-direction: column;
+  }
+
+  .ss-sidebar {
+    position: relative;
+    top: auto;
+  }
+}
+{% endstylesheet %}
+
+<div class="ss-wrapper">
+
+  <div class="ss-product">
+    {% comment %} Main product area placeholder {% endcomment %}
+    {{ content_for_layout }}
+  </div>
+
+  <div class="ss-sidebar">
+
+    <div class="ss-title">{{ product.title }}</div>
+
+    <div class="ss-price">{{ product.price | money }}</div>
+
+    <div class="ss-desc">
+      {{ product.description | strip_html | truncate: 120 }}
+    </div>
+
+    <button class="ss-btn">Add to Cart</button>
+
+    <div class="ss-meta">
+      ✔ Secure Checkout<br>
+      ✔ Cash on Delivery Available<br>
+      ✔ Easy Returns
+    </div>
+
+  </div>
+
+</div>

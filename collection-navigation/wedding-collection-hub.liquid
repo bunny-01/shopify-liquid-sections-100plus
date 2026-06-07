@@ -1,0 +1,213 @@
+{% stylesheet %}
+.wh-section {
+  padding: 30px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 28px;
+  margin: 12px;
+}
+
+.wh-title {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.wh-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.wh-hero {
+  margin-top: 18px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 220px;
+}
+
+.wh-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.wh-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.wh-cta {
+  display: inline-block;
+  margin-top: 10px;
+  background: #d4af37;
+  color: #000;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 900;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.wh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.wh-card {
+  border-radius: 18px;
+  overflow: hidden;
+  height: 160px;
+  position: relative;
+  text-decoration: none;
+  color: #fff;
+}
+
+.wh-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.wh-card:hover img {
+  transform: scale(1.05);
+}
+
+.wh-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 14px;
+  font-weight: 900;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.wh-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #d4af37;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+@media(min-width:768px){
+  .wh-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="wh-section">
+
+  <div class="wh-title">{{ section.settings.title }}</div>
+  <div class="wh-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="wh-hero">
+
+    {% if section.settings.hero_image != blank %}
+      <img src="{{ section.settings.hero_image | img_url: '1200x' }}">
+    {% endif %}
+
+    <div class="wh-overlay">
+      <div style="font-size:18px;font-weight:900;">{{ section.settings.hero_text }}</div>
+      <a class="wh-cta" href="{{ section.settings.hero_link }}">Explore Bridal Collection</a>
+    </div>
+
+  </div>
+
+  <div class="wh-grid">
+
+    {% for block in section.blocks %}
+
+      <a href="{{ block.settings.link }}" class="wh-card">
+
+        <div class="wh-badge">BRIDAL</div>
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '600x' }}">
+        {% endif %}
+
+        <div class="wh-label">{{ block.settings.title }}</div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Wedding Collection Hub PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Wedding Collection",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Luxury sarees for your perfect wedding moments",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "hero_text",
+      "label": "Hero Text",
+      "default": "Bridal Elegance Starts Here"
+    },
+    {
+      "type": "url",
+      "id": "hero_link",
+      "label": "Hero CTA Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Collection Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Collection Name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Wedding Collection Hub PRO"
+    }
+  ]
+}
+{% endschema %}

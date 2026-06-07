@@ -1,0 +1,208 @@
+{% stylesheet %}
+.color-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #ffffff, #f7f7f7);
+  border-radius: 24px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.color-header {
+  margin-bottom: 18px;
+}
+
+.color-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.color-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.color-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 14px;
+  transition: 0.3s;
+}
+
+.color-card:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.color-palette {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+.color-title-small {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.color-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.color-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #7a5c3a;
+  border: 1px solid #f0d98a;
+}
+
+.color-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .color-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="color-section">
+
+  <div class="color-header">
+    <div class="color-title">{{ section.settings.title }}</div>
+    <div class="color-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="color-grid">
+
+    {% for block in section.blocks %}
+      <div class="color-card">
+
+        <div class="color-palette">
+          <span class="color-dot" style="background: {{ block.settings.color1 }}"></span>
+          <span class="color-dot" style="background: {{ block.settings.color2 }}"></span>
+          <span class="color-dot" style="background: {{ block.settings.color3 }}"></span>
+          <span class="color-dot" style="background: {{ block.settings.color4 }}"></span>
+        </div>
+
+        <div class="color-title-small">{{ block.settings.title }}</div>
+
+        <div class="color-desc">{{ block.settings.description }}</div>
+
+        <div class="color-tag">{{ block.settings.tag }}</div>
+
+        <button class="color-btn">{{ section.settings.button_text }}</button>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Color Matching PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Color Matching Guide",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Perfect color combinations curated by fashion experts",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Palette",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "palette",
+      "name": "Color Palette",
+      "settings": [
+        {
+          "type": "color",
+          "id": "color1",
+          "label": "Color 1"
+        },
+        {
+          "type": "color",
+          "id": "color2",
+          "label": "Color 2"
+        },
+        {
+          "type": "color",
+          "id": "color3",
+          "label": "Color 3"
+        },
+        {
+          "type": "color",
+          "id": "color4",
+          "label": "Color 4"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Palette Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag (Festive / Bridal / Party)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Color Matching PRO"
+    }
+  ]
+}
+{% endschema %}

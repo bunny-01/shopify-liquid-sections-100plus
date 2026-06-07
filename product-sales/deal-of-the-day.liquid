@@ -1,0 +1,257 @@
+{% stylesheet %}
+.deal-wrap {
+  padding: 22px;
+  background: linear-gradient(135deg, #0a0a0a, #1a0000);
+  border-radius: 18px;
+  margin: 10px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.deal-glow {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255,0,0,0.35), transparent);
+  filter: blur(30px);
+}
+
+.deal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.deal-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.deal-badge {
+  font-size: 11px;
+  background: #ff3b3b;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.deal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deal-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.deal-info {
+  padding: 10px 0;
+}
+
+.deal-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.deal-price {
+  font-size: 18px;
+  font-weight: 900;
+  color: #00ffb3;
+  margin-top: 5px;
+}
+
+.deal-old {
+  font-size: 13px;
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.deal-discount {
+  display: inline-block;
+  margin-top: 6px;
+  background: #ffcc00;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.deal-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff3b3b, #ffcc00);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.deal-btn:hover {
+  transform: scale(1.02);
+}
+
+.deal-stock {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #ffaaaa;
+}
+
+.deal-bar {
+  margin-top: 8px;
+  height: 6px;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.deal-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff3b3b, #ffcc00);
+}
+
+@media(min-width:768px){
+  .deal-content {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .deal-img {
+    width: 50%;
+  }
+
+  .deal-info {
+    width: 50%;
+  }
+}
+{% endstylesheet %}
+
+<div class="deal-wrap">
+
+  <div class="deal-glow"></div>
+
+  <div class="deal-header">
+    <div class="deal-title">{{ section.settings.title }}</div>
+    <div class="deal-badge">{{ section.settings.badge }}</div>
+  </div>
+
+  <div class="deal-content">
+
+    <img class="deal-img" src="{{ section.settings.image | img_url: '800x' }}">
+
+    <div class="deal-info">
+
+      <div class="deal-name">{{ section.settings.product_name }}</div>
+
+      <div class="deal-old">₹{{ section.settings.old_price }}</div>
+      <div class="deal-price">₹{{ section.settings.new_price }}</div>
+
+      <div class="deal-discount">{{ section.settings.discount }}</div>
+
+      <div class="deal-stock">
+        Only {{ section.settings.stock_left }} left in stock
+      </div>
+
+      <div class="deal-bar">
+        <div class="deal-fill" style="width: {{ section.settings.stock_percent }}%;"></div>
+      </div>
+
+      <button class="deal-btn">{{ section.settings.button_text }}</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Deal of the Day Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Deal of the Day",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "HOT DEAL",
+      "label": "Badge"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product Image"
+    },
+    {
+      "type": "text",
+      "id": "product_name",
+      "label": "Product Name",
+      "default": "Premium Designer Saree"
+    },
+    {
+      "type": "text",
+      "id": "old_price",
+      "label": "Old Price",
+      "default": "2999"
+    },
+    {
+      "type": "text",
+      "id": "new_price",
+      "label": "New Price",
+      "default": "1499"
+    },
+    {
+      "type": "text",
+      "id": "discount",
+      "label": "Discount Text",
+      "default": "50% OFF"
+    },
+    {
+      "type": "number",
+      "id": "stock_left",
+      "label": "Stock Left",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "stock_percent",
+      "label": "Stock Percentage",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 35
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Buy Now"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Deal of the Day Section"
+    }
+  ]
+}
+{% endschema %}

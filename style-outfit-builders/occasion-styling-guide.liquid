@@ -1,0 +1,208 @@
+{% stylesheet %}
+.occ-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.occ-glow {
+  position: absolute;
+  top: -140px;
+  left: -140px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.occ-header {
+  margin-bottom: 18px;
+}
+
+.occ-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.occ-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.occ-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.occ-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.occ-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+}
+
+.occ-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.occ-content {
+  padding: 14px;
+}
+
+.occ-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.occ-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.occ-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+.occ-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.occ-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .occ-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="occ-section">
+
+  <div class="occ-glow"></div>
+
+  <div class="occ-header">
+    <div class="occ-title">{{ section.settings.title }}</div>
+    <div class="occ-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="occ-grid">
+
+    {% for block in section.blocks %}
+      <div class="occ-card">
+
+        {% if block.settings.image != blank %}
+          <img class="occ-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="occ-content">
+
+          <div class="occ-name">{{ block.settings.title }}</div>
+          <div class="occ-desc">{{ block.settings.description }}</div>
+
+          <div class="occ-tag">{{ block.settings.tag }}</div>
+
+          <button class="occ-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Occasion Styling Guide PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Occasion Styling Guide",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Find perfect sarees for every special moment",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Occasion Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Occasion Title (Wedding / Party / Daily / Festive)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Occasion Styling Guide PRO"
+    }
+  ]
+}
+{% endschema %}

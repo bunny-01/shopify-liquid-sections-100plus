@@ -1,0 +1,177 @@
+{% stylesheet %}
+.ig-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.ig-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.ig-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.ig-hashtag {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #d4af37;
+  font-weight: 700;
+}
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ig-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 200px;
+}
+
+.ig-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.ig-card:hover img {
+  transform: scale(1.05);
+}
+
+.ig-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: #fff;
+}
+
+.ig-name {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ig-tag {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.ig-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #d4af37;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+@media(min-width:768px){
+  .ig-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="ig-section">
+
+  <div class="ig-title">{{ section.settings.title }}</div>
+  <div class="ig-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="ig-hashtag">#{{ section.settings.hashtag }}</div>
+
+  <div class="ig-grid">
+
+    {% for block in section.blocks %}
+
+      <div class="ig-card">
+
+        <div class="ig-badge">INSTAGRAM</div>
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '600x' }}">
+        {% endif %}
+
+        <div class="ig-overlay">
+          <div class="ig-name">{{ block.settings.name }}</div>
+          <div class="ig-tag">{{ block.settings.tag }}</div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Instagram Hashtag Feed PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Instagram Moments",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "See how customers style our sarees",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "hashtag",
+      "default": "MGRCASAStyle",
+      "label": "Hashtag"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Instagram Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "User Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Instagram Hashtag Feed PRO"
+    }
+  ]
+}
+{% endschema %}

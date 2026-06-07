@@ -1,0 +1,220 @@
+{% stylesheet %}
+.silk-section {
+  padding: 26px;
+  background: linear-gradient(135deg, #fffaf0, #fff);
+  border-radius: 22px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.silk-header {
+  margin-bottom: 16px;
+}
+
+.silk-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.silk-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.silk-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+}
+
+.silk-filter {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.silk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.silk-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: 0.3s;
+}
+
+.silk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  border-color: #d4af37;
+}
+
+.silk-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.silk-content {
+  padding: 14px;
+}
+
+.silk-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.silk-type {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.6;
+}
+
+.silk-price {
+  margin-top: 8px;
+  font-weight: 900;
+  color: #b8860b;
+}
+
+.silk-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .silk-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="silk-section">
+
+  <div class="silk-header">
+    <div class="silk-title">{{ section.settings.title }}</div>
+    <div class="silk-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <!-- FILTER UI (future-ready) -->
+  <div class="silk-filters">
+    {% for block in section.blocks %}
+      <div class="silk-filter">{{ block.settings.type }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="silk-grid">
+
+    {% for block in section.blocks %}
+      <div class="silk-card">
+
+        {% if block.settings.product != blank %}
+          <img class="silk-image" src="{{ block.settings.product.featured_image | img_url: '800x' }}">
+          <div class="silk-content">
+            <div class="silk-name">{{ block.settings.product.title }}</div>
+            <div class="silk-price">{{ block.settings.product.price | money }}</div>
+          </div>
+        {% else %}
+          <img class="silk-image" src="{{ block.settings.image | img_url: '800x' }}">
+          <div class="silk-content">
+            <div class="silk-name">{{ block.settings.name }}</div>
+            <div class="silk-price">{{ block.settings.price }}</div>
+          </div>
+        {% endif %}
+
+        <div class="silk-content">
+          <div class="silk-type">{{ block.settings.type }}</div>
+          <button class="silk-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Premium Silk Collection PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Premium Silk Collection",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Authentic handcrafted silk varieties",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop Silk",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Silk Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fallback Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "text",
+          "id": "type",
+          "label": "Silk Type (Banarasi / Kanjivaram / etc)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Premium Silk Collection PRO"
+    }
+  ]
+}
+{% endschema %}

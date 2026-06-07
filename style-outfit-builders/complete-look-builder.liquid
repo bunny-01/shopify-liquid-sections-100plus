@@ -1,0 +1,234 @@
+{% stylesheet %}
+.look-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.look-glow {
+  position: absolute;
+  top: -140px;
+  left: -140px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.look-header {
+  margin-bottom: 18px;
+}
+
+.look-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.look-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.look-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.look-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.look-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+}
+
+.look-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.look-images img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.look-content {
+  padding: 14px;
+}
+
+.look-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.look-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.look-price {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #d4af37;
+  font-weight: 900;
+}
+
+.look-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.look-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .look-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="look-section">
+
+  <div class="look-glow"></div>
+
+  <div class="look-header">
+    <div class="look-title">{{ section.settings.title }}</div>
+    <div class="look-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="look-grid">
+
+    {% for block in section.blocks %}
+      <div class="look-card">
+
+        <div class="look-images">
+
+          {% if block.settings.saree != blank %}
+            <img src="{{ block.settings.saree.featured_image | img_url: '600x' }}">
+          {% else %}
+            <img src="{{ block.settings.saree_image | img_url: '600x' }}">
+          {% endif %}
+
+          {% if block.settings.blouse != blank %}
+            <img src="{{ block.settings.blouse.featured_image | img_url: '600x' }}">
+          {% else %}
+            <img src="{{ block.settings.blouse_image | img_url: '600x' }}">
+          {% endif %}
+
+        </div>
+
+        <div class="look-content">
+
+          <div class="look-name">{{ block.settings.title }}</div>
+          <div class="look-desc">{{ block.settings.description }}</div>
+          <div class="look-price">{{ block.settings.price }}</div>
+
+          <button class="look-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Complete Look Builder PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Complete Look Builder",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Create your perfect saree + blouse combination",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look Pair",
+      "settings": [
+        {
+          "type": "product",
+          "id": "saree",
+          "label": "Saree Product"
+        },
+        {
+          "type": "product",
+          "id": "blouse",
+          "label": "Blouse Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "saree_image",
+          "label": "Fallback Saree Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "blouse_image",
+          "label": "Fallback Blouse Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Combined Price Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Complete Look Builder PRO"
+    }
+  ]
+}
+{% endschema %}

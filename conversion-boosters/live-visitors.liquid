@@ -1,0 +1,95 @@
+{% stylesheet %}
+.lv-bar {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 140, 0, 0.08);
+  border: 1px solid rgba(255, 140, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff8c00;
+}
+
+.lv-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff8c00;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.lv-number {
+  font-weight: 900;
+}
+
+.lv-msg {
+  font-size: 11px;
+  opacity: 0.8;
+}
+{% endstylesheet %}
+
+<div class="lv-bar">
+
+  <div class="lv-left">
+    <div class="lv-dot"></div>
+    <div>
+      <span class="lv-number" id="liveCount">
+        {{ section.settings.base_count }}
+      </span>
+      people are viewing this now
+    </div>
+  </div>
+
+  <div class="lv-msg">
+    Live 🔴
+  </div>
+
+</div>
+
+<script>
+(function () {
+  let el = document.getElementById("liveCount");
+  let base = parseInt("{{ section.settings.base_count }}");
+
+  function update() {
+    let variation = Math.floor(Math.random() * 6); // +0 to +5
+    el.innerText = base + variation;
+  }
+
+  setInterval(update, 4000);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Live Visitors Counter PRO",
+  "settings": [
+    {
+      "type": "number",
+      "id": "base_count",
+      "default": 12,
+      "label": "Base Visitor Count"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Live Visitors Counter PRO"
+    }
+  ]
+}
+{% endschema %}

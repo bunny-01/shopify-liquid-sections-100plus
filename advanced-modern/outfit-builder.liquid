@@ -1,0 +1,122 @@
+{% stylesheet %}
+.ob-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.ob-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.ob-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.ob-layout {
+  display: flex;
+  gap: 15px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.ob-pool, .ob-canvas {
+  flex: 1;
+  min-width: 280px;
+  border-radius: 18px;
+  padding: 15px;
+  background: #f5f5f5;
+}
+
+.ob-item {
+  background: #fff;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  cursor: grab;
+  font-size: 13px;
+  font-weight: 900;
+  border: 1px solid #ddd;
+}
+
+.ob-canvas {
+  min-height: 320px;
+  background: linear-gradient(135deg, #111, #333);
+  color: #fff;
+  position: relative;
+}
+
+.ob-slot {
+  border: 2px dashed rgba(255,255,255,0.3);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.ob-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+{% endstylesheet %}
+
+<div class="ob-section">
+
+  <div class="ob-title">{{ section.settings.title }}</div>
+  <div class="ob-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="ob-layout">
+
+    <!-- ITEM POOL -->
+    <div class="ob-pool">
+      <div class="ob-item" draggable="true">Silk Saree</div>
+      <div class="ob-item" draggable="true">Designer Blouse</div>
+      <div class="ob-item" draggable="true">Gold Jewelry Set</div>
+      <div class="ob-item" draggable="true">Clutch Bag</div>
+    </div>
+
+    <!-- CANVAS -->
+    <div class="ob-canvas" ondrop="drop(event)" ondragover="allowDrop(event)">
+
+      <div class="ob-slot">Drop Saree Here</div>
+      <div class="ob-slot">Drop Blouse Here</div>
+      <div class="ob-slot">Drop Accessories Here</div>
+
+      <button class="ob-btn">Save Outfit</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function allowDrop(ev){
+  ev.preventDefault();
+}
+
+document.querySelectorAll(".ob-item").forEach(item => {
+  item.addEventListener("dragstart", e => {
+    e.dataTransfer.setData("text", e.target.innerText);
+  });
+});
+
+function drop(ev){
+  ev.preventDefault();
+  const data = ev.dataTransfer.getData("text");
+  ev.target.innerText = data;
+}
+</script>

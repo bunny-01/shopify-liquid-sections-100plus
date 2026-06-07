@@ -1,0 +1,135 @@
+{% stylesheet %}
+.ig-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 24px;
+  margin: 12px;
+  color: #111;
+}
+
+.ig-header {
+  margin-bottom: 18px;
+}
+
+.ig-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.ig-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.ig-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.ig-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.ig-item:hover img {
+  transform: scale(1.08);
+}
+
+.ig-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 8px;
+  font-size: 11px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+@media(min-width:768px){
+  .ig-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="ig-section">
+
+  <div class="ig-header">
+    <div class="ig-title">{{ section.settings.title }}</div>
+    <div class="ig-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="ig-grid">
+
+    {% for block in section.blocks %}
+      <div class="ig-item">
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="ig-overlay">
+          {{ block.settings.caption }}
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Instagram Feed PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Our Instagram Looks",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Real customers styling our sarees",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Instagram Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Post Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Instagram Feed PRO"
+    }
+  ]
+}
+{% endschema %}

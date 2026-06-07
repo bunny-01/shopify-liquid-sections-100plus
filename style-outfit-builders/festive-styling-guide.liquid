@@ -1,0 +1,222 @@
+{% stylesheet %}
+.fest-section {
+  padding: 30px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fest-glow {
+  position: absolute;
+  top: -160px;
+  left: -160px;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(212,175,55,0.25), transparent);
+  filter: blur(70px);
+}
+
+.fest-header {
+  margin-bottom: 18px;
+}
+
+.fest-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.fest-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.fest-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.fest-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.fest-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 45px rgba(212,175,55,0.18);
+}
+
+.fest-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.fest-content {
+  padding: 14px;
+}
+
+.fest-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.fest-desc {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.fest-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.18);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+.fest-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fest-btn:hover {
+  transform: scale(1.02);
+}
+
+.fest-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #d4af37;
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+@media(min-width:768px){
+  .fest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="fest-section">
+
+  <div class="fest-glow"></div>
+
+  <div class="fest-badge">SEASONAL PICKS</div>
+
+  <div class="fest-header">
+    <div class="fest-title">{{ section.settings.title }}</div>
+    <div class="fest-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="fest-grid">
+
+    {% for block in section.blocks %}
+      <div class="fest-card">
+
+        {% if block.settings.image != blank %}
+          <img class="fest-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="fest-content">
+
+          <div class="fest-name">{{ block.settings.title }}</div>
+          <div class="fest-desc">{{ block.settings.description }}</div>
+
+          <div class="fest-tag">{{ block.settings.tag }}</div>
+
+          <button class="fest-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Festive Styling Guide PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Festive Styling Guide",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Complete looks for Diwali, Wedding, Eid & celebrations",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop Festive Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "festive",
+      "name": "Festival Look",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Look Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Festival Name (Diwali / Eid / Wedding / Navratri)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Styling Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Season Tag (Trending / Limited / Bestseller)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Festive Styling Guide PRO"
+    }
+  ]
+}
+{% endschema %}

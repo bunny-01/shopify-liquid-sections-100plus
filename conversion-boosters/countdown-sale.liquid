@@ -1,0 +1,154 @@
+{% stylesheet %}
+.ct-section {
+  padding: 22px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 18px;
+  margin: 12px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.ct-glow {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(212,175,55,0.25), transparent);
+  filter: blur(60px);
+}
+
+.ct-title {
+  font-size: 20px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.ct-sub {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 14px;
+}
+
+.ct-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ct-time {
+  background: rgba(255,255,255,0.08);
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 60px;
+}
+
+.ct-num {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.ct-label {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.ct-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+}
+{% endstylesheet %}
+
+<div class="ct-section">
+
+  <div class="ct-glow"></div>
+
+  <div class="ct-title">{{ section.settings.title }}</div>
+  <div class="ct-sub">{{ section.settings.subtitle }}</div>
+
+  <div class="ct-box">
+    <div class="ct-time">
+      <div class="ct-num" id="ct-hours">00</div>
+      <div class="ct-label">Hours</div>
+    </div>
+    <div class="ct-time">
+      <div class="ct-num" id="ct-minutes">00</div>
+      <div class="ct-label">Minutes</div>
+    </div>
+    <div class="ct-time">
+      <div class="ct-num" id="ct-seconds">00</div>
+      <div class="ct-label">Seconds</div>
+    </div>
+  </div>
+
+  <div class="ct-badge">{{ section.settings.badge }}</div>
+
+</div>
+
+<script>
+(function () {
+  const endTime = new Date().getTime() + ({{ section.settings.hours | default: 24 }} * 60 * 60 * 1000);
+
+  function updateTimer() {
+    const now = new Date().getTime();
+    const diff = endTime - now;
+
+    if (diff <= 0) return;
+
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("ct-hours").innerText = String(hours).padStart(2, '0');
+    document.getElementById("ct-minutes").innerText = String(minutes).padStart(2, '0');
+    document.getElementById("ct-seconds").innerText = String(seconds).padStart(2, '0');
+  }
+
+  setInterval(updateTimer, 1000);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Sale PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Flash Sale Ending Soon!",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Grab your favorite sarees before the offer ends",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "LIMITED TIME OFFER",
+      "label": "Badge Text"
+    },
+    {
+      "type": "number",
+      "id": "hours",
+      "default": 24,
+      "label": "Duration (Hours)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Sale PRO"
+    }
+  ]
+}
+{% endschema %}

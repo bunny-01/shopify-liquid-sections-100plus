@@ -1,0 +1,151 @@
+{% stylesheet %}
+.bl-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.bl-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.bl-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.bl-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.bl-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid #eee;
+  align-items: center;
+  background: #fafafa;
+}
+
+.bl-img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.bl-info {
+  flex: 1;
+}
+
+.bl-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.bl-tag {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.bl-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.bl-btn {
+  margin-top: 8px;
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 11px;
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+@media(min-width:768px){
+  .bl-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="bl-section">
+
+  <div class="bl-title">{{ section.settings.title }}</div>
+  <div class="bl-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="bl-grid">
+
+    {% assign blouse_collection = collections[section.settings.collection] %}
+
+    {% for product in blouse_collection.products limit: 6 %}
+
+      <div class="bl-card">
+
+        {% if product.featured_image %}
+          <img class="bl-img" src="{{ product.featured_image | img_url: '300x' }}">
+        {% endif %}
+
+        <div class="bl-info">
+          <div class="bl-name">{{ product.title }}</div>
+          <div class="bl-tag">{{ product.type }}</div>
+          <div class="bl-badge">MATCHING BUNDLE</div>
+
+          <a href="{{ product.url }}" class="bl-btn">
+            View Blouse
+          </a>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Auto Blouse Match PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Perfect Matching Blouses",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Complete your saree look with matching designs",
+      "label": "Subtitle"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Blouse Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Auto Blouse Match PRO"
+    }
+  ]
+}
+{% endschema %}

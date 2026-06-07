@@ -1,0 +1,91 @@
+{% stylesheet %}
+.rp-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 12px;
+  max-width: 300px;
+  background: rgba(15,15,15,0.95);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 12px;
+  display: none;
+  z-index: 99999;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: slideUp 0.5s ease;
+}
+
+.rp-title {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rp-sub {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.rp-dot {
+  width: 8px;
+  height: 8px;
+  background: #00ff88;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+{% endstylesheet %}
+
+<div class="rp-popup" id="rpPopup">
+
+  <div class="rp-title">
+    <span class="rp-dot"></span>
+    <span id="rpName">Someone</span> just purchased
+  </div>
+
+  <div class="rp-sub" id="rpProduct">
+    a saree from our collection
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const names = ["Aarti", "Neha", "Priya", "Riya", "Meera", "Kavya", "Sana", "Pooja"];
+  const products = ["Silk Saree", "Designer Saree", "Wedding Saree", "Banarasi Saree", "Party Wear Saree"];
+
+  function showNotification() {
+    const name = names[Math.floor(Math.random() * names.length)];
+    const product = products[Math.floor(Math.random() * products.length)];
+
+    document.getElementById("rpName").innerText = name;
+    document.getElementById("rpProduct").innerText = "just bought " + product;
+
+    const popup = document.getElementById("rpPopup");
+    popup.style.display = "block";
+
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 4500);
+  }
+
+  setInterval(showNotification, 7000);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Recently Purchased PRO",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Recently Purchased PRO"
+    }
+  ]
+}
+{% endschema %}

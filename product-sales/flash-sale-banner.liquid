@@ -1,0 +1,213 @@
+{% stylesheet %}
+.flash-wrap {
+  padding: 20px;
+  background: linear-gradient(135deg, #000, #1a0000);
+  border-radius: 18px;
+  margin: 10px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-glow {
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,0,0,0.35), transparent);
+  filter: blur(30px);
+}
+
+.flash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.flash-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.flash-badge {
+  font-size: 11px;
+  background: #ff3b3b;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.flash-sub {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+
+.flash-timer {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.time-box {
+  background: #111;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 60px;
+}
+
+.time-num {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffcc00;
+}
+
+.time-label {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.flash-banner {
+  background: linear-gradient(90deg, #ff3b3b, #ffcc00);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 900;
+  color: #000;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.flash-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ff3b3b;
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .flash-timer {
+    justify-content: flex-start;
+  }
+}
+{% endstylesheet %}
+
+<div class="flash-wrap">
+
+  <div class="flash-glow"></div>
+
+  <div class="flash-header">
+    <div class="flash-title">{{ section.settings.title }}</div>
+    <div class="flash-badge">{{ section.settings.badge }}</div>
+  </div>
+
+  <div class="flash-sub">{{ section.settings.subtitle }}</div>
+
+  <!-- TIMER -->
+  <div class="flash-timer">
+
+    <div class="time-box">
+      <div class="time-num">{{ section.settings.hours }}</div>
+      <div class="time-label">HOURS</div>
+    </div>
+
+    <div class="time-box">
+      <div class="time-num">{{ section.settings.minutes }}</div>
+      <div class="time-label">MIN</div>
+    </div>
+
+    <div class="time-box">
+      <div class="time-num">{{ section.settings.seconds }}</div>
+      <div class="time-label">SEC</div>
+    </div>
+
+  </div>
+
+  <div class="flash-banner">
+    {{ section.settings.offer_text }}
+  </div>
+
+  <button class="flash-btn">{{ section.settings.button_text }}</button>
+
+</div>
+
+{% schema %}
+{
+  "name": "Flash Sale Banner Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Flash Sale Live Now",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "LIMITED TIME",
+      "label": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Hurry before the deal ends",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "default": "02",
+      "label": "Hours"
+    },
+    {
+      "type": "text",
+      "id": "minutes",
+      "default": "45",
+      "label": "Minutes"
+    },
+    {
+      "type": "text",
+      "id": "seconds",
+      "default": "30",
+      "label": "Seconds"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "default": "Up to 60% OFF on selected sarees",
+      "label": "Offer Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop Flash Sale",
+      "label": "Button Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flash Sale Banner Section"
+    }
+  ]
+}
+{% endschema %}

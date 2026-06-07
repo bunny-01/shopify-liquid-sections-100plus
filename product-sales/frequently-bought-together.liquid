@@ -1,0 +1,141 @@
+{% stylesheet %}
+.fbt-wrapper {
+  padding: 20px;
+  background: #fff;
+}
+
+.fbt-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.fbt-grid {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.fbt-item {
+  min-width: 160px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 10px;
+  scroll-snap-align: start;
+  background: #fafafa;
+}
+
+.fbt-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.fbt-name {
+  font-size: 14px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.fbt-price {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.fbt-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: black;
+  color: white;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.fbt-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .fbt-grid {
+    overflow-x: hidden;
+  }
+}
+{% endstylesheet %}
+
+<div class="fbt-wrapper">
+  <div class="fbt-title">{{ section.settings.title }}</div>
+
+  <div class="fbt-grid">
+    {% for block in section.blocks %}
+      <div class="fbt-item">
+        <img src="{{ block.settings.image | img_url: '400x' }}" alt="{{ block.settings.name }}">
+        <div class="fbt-name">{{ block.settings.name }}</div>
+        <div class="fbt-price">₹{{ block.settings.price }}</div>
+        <button class="fbt-btn">Add to Cart</button>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="fbt-footer">
+    <div>Total Bundle</div>
+    <div>₹{{ section.settings.total_price }}</div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Frequently Bought Together",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Frequently Bought Together"
+    },
+    {
+      "type": "text",
+      "id": "total_price",
+      "label": "Total Price",
+      "default": "1499"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Product Name"
+        },
+        {
+          "type": "number",
+          "id": "price",
+          "label": "Price"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Frequently Bought Together"
+    }
+  ]
+}
+{% endschema %}

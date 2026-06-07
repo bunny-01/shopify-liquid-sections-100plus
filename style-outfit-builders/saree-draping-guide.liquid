@@ -1,0 +1,190 @@
+{% stylesheet %}
+.drape-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 24px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.drape-header {
+  margin-bottom: 18px;
+}
+
+.drape-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.drape-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.drape-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.drape-card {
+  background: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.drape-card:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.drape-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.drape-content {
+  padding: 14px;
+}
+
+.drape-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.drape-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.drape-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #7a5c3a;
+  border: 1px solid #f0d98a;
+}
+
+.drape-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .drape-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="drape-section">
+
+  <div class="drape-header">
+    <div class="drape-title">{{ section.settings.title }}</div>
+    <div class="drape-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="drape-grid">
+
+    {% for block in section.blocks %}
+      <div class="drape-card">
+
+        {% if block.settings.image != blank %}
+          <img class="drape-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="drape-content">
+
+          <div class="drape-name">{{ block.settings.title }}</div>
+          <div class="drape-desc">{{ block.settings.description }}</div>
+
+          <div class="drape-tag">{{ block.settings.tag }}</div>
+
+          <button class="drape-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Saree Draping Guide PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Saree Draping Styles",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Learn elegant ways to drape your saree like a stylist",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Style",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "style",
+      "name": "Draping Style",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Style Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Style Name (Nivi / Bengali / Gujarati / etc.)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Saree Draping Guide PRO"
+    }
+  ]
+}
+{% endschema %}

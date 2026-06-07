@@ -1,0 +1,218 @@
+{% stylesheet %}
+.luxury-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0a0a0a, #1c1c1c);
+  border-radius: 22px;
+  margin: 12px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-glow {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(212,175,55,0.25), transparent);
+  filter: blur(40px);
+}
+
+.luxury-header {
+  margin-bottom: 18px;
+}
+
+.luxury-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.luxury-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.luxury-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.luxury-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.15);
+}
+
+.luxury-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.luxury-content {
+  padding: 14px;
+}
+
+.luxury-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.luxury-price {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #d4af37;
+  font-weight: 800;
+}
+
+.luxury-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+.luxury-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.luxury-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .luxury-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="luxury-section">
+
+  <div class="luxury-glow"></div>
+
+  <div class="luxury-header">
+    <div class="luxury-title">{{ section.settings.title }}</div>
+    <div class="luxury-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="luxury-grid">
+
+    {% for block in section.blocks %}
+      <div class="luxury-card">
+
+        {% if block.settings.product != blank %}
+          <img class="luxury-image" src="{{ block.settings.product.featured_image | img_url: '800x' }}">
+          <div class="luxury-content">
+            <div class="luxury-name">{{ block.settings.product.title }}</div>
+            <div class="luxury-price">{{ block.settings.product.price | money }}</div>
+          </div>
+        {% else %}
+          <img class="luxury-image" src="{{ block.settings.image | img_url: '800x' }}">
+          <div class="luxury-content">
+            <div class="luxury-name">{{ block.settings.name }}</div>
+            <div class="luxury-price">{{ block.settings.price }}</div>
+          </div>
+        {% endif %}
+
+        <div class="luxury-content">
+          <div class="luxury-tag">{{ block.settings.tag }}</div>
+          <button class="luxury-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Luxury Saree Showcase PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Luxury Saree Showcase",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Curated premium handcrafted collection",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Explore Collection",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fallback Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag (Luxury / Handmade / Limited)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Luxury Saree Showcase PRO"
+    }
+  ]
+}
+{% endschema %}

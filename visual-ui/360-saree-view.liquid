@@ -1,0 +1,150 @@
+{% stylesheet %}
+.view360-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  text-align: center;
+  position: relative;
+}
+
+.view360-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.view360-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.view360-box {
+  margin-top: 18px;
+  position: relative;
+}
+
+.view360-img {
+  width: 100%;
+  max-width: 420px;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 18px;
+  cursor: grab;
+  transition: transform 0.1s linear;
+  user-select: none;
+}
+
+.view360-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.view360-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #d4af37;
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+{% endstylesheet %}
+
+<div class="view360-section">
+
+  <div class="view360-title">{{ section.settings.title }}</div>
+  <div class="view360-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="view360-box">
+
+    <div class="view360-badge">360° VIEW</div>
+
+    <img 
+      id="view360Image"
+      class="view360-img"
+      src="{{ section.settings.image | img_url: '900x' }}"
+    >
+
+  </div>
+
+  <div class="view360-hint">
+    Drag left or right to simulate rotation
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const img = document.getElementById("view360Image");
+  let isDragging = false;
+  let startX = 0;
+  let rotation = 0;
+
+  img.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    startX = e.clientX;
+  });
+
+  window.addEventListener("mouseup", () => {
+    isDragging = false;
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+
+    let diff = e.clientX - startX;
+    rotation += diff * 0.2;
+    startX = e.clientX;
+
+    img.style.transform = `rotateY(${rotation}deg)`;
+  });
+
+  // Mobile support
+  img.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+  });
+
+  img.addEventListener("touchmove", (e) => {
+    let diff = e.touches[0].clientX - startX;
+    rotation += diff * 0.2;
+    startX = e.touches[0].clientX;
+
+    img.style.transform = `rotateY(${rotation}deg)`;
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "360 Saree View PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "360° Saree View",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Experience fabric and design from every angle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "360 Saree View PRO"
+    }
+  ]
+}
+{% endschema %}

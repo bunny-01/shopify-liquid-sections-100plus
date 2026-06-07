@@ -1,0 +1,101 @@
+{% stylesheet %}
+.gu-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  text-align: center;
+}
+
+.gu-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.gu-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.gu-box {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+}
+
+.gu-progress {
+  width: 100%;
+  height: 12px;
+  background: #333;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.gu-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d4af37, #ffcc00);
+  transition: 0.3s ease;
+}
+
+.gu-btn {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.gu-code {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #22c55e;
+  display: none;
+}
+{% endstylesheet %}
+
+<div class="gu-section">
+
+  <div class="gu-title">{{ section.settings.title }}</div>
+  <div class="gu-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="gu-box">
+
+    <div>Complete actions to unlock your discount</div>
+
+    <div class="gu-progress">
+      <div class="gu-bar" id="bar"></div>
+    </div>
+
+    <button class="gu-btn" onclick="addProgress()">Earn Reward</button>
+
+    <div class="gu-code" id="code">DISCOUNT20 UNLOCKED 🎉</div>
+
+  </div>
+
+</div>
+
+<script>
+let progress = 0;
+
+function addProgress(){
+  if(progress >= 100) return;
+
+  progress += 25;
+
+  document.getElementById("bar").style.width = progress + "%";
+
+  if(progress >= 100){
+    document.getElementById("code").style.display = "block";
+  }
+}
+</script>

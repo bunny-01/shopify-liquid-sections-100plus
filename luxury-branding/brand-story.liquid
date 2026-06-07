@@ -1,0 +1,183 @@
+{% stylesheet %}
+.brand-section {
+  padding: 34px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-glow {
+  position: absolute;
+  top: -140px;
+  left: -140px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.brand-container {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.brand-content {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.brand-highlight {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.2);
+}
+
+.brand-highlight strong {
+  color: #d4af37;
+}
+
+.brand-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.brand-stat {
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-stat h3 {
+  font-size: 18px;
+  font-weight: 900;
+  color: #d4af37;
+}
+
+.brand-stat p {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+@media(min-width:768px){
+  .brand-stats {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="brand-section">
+
+  <div class="brand-glow"></div>
+
+  <div class="brand-container">
+
+    <div class="brand-title">{{ section.settings.title }}</div>
+    <div class="brand-subtitle">{{ section.settings.subtitle }}</div>
+
+    <div class="brand-content">
+      {{ section.settings.story }}
+    </div>
+
+    <div class="brand-highlight">
+      <strong>{{ section.settings.highlight_title }}</strong><br>
+      {{ section.settings.highlight_text }}
+    </div>
+
+    <div class="brand-stats">
+
+      {% for block in section.blocks %}
+        <div class="brand-stat">
+          <h3>{{ block.settings.number }}</h3>
+          <p>{{ block.settings.label }}</p>
+        </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Brand Story PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Our Brand Story",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "A legacy of craftsmanship, elegance and tradition",
+      "label": "Subtitle"
+    },
+    {
+      "type": "textarea",
+      "id": "story",
+      "default": "We believe sarees are not just garments but a reflection of culture, heritage, and identity. Every piece is carefully curated from artisans across India.",
+      "label": "Brand Story"
+    },
+    {
+      "type": "text",
+      "id": "highlight_title",
+      "default": "Our Promise",
+      "label": "Highlight Title"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_text",
+      "default": "Authentic handwoven sarees, ethically sourced and quality verified.",
+      "label": "Highlight Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat Box",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number (e.g. 5000+)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label (e.g. Happy Customers)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Brand Story PRO"
+    }
+  ]
+}
+{% endschema %}

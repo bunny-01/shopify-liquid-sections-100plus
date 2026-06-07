@@ -1,0 +1,90 @@
+<div class="fbt-box">
+  <h2>{{ section.settings.title }}</h2>
+
+  <div class="fbt-grid">
+    {% for block in section.blocks %}
+      {% assign product = all_products[block.settings.product] %}
+
+      <div class="fbt-item">
+        <img src="{{ product.featured_image | img_url: '300x' }}">
+        <p>{{ product.title }}</p>
+        <strong>{{ product.price | money }}</strong>
+
+        <input type="checkbox"
+               class="fbt-check"
+               data-id="{{ product.selected_or_first_available_variant.id }}"
+               data-price="{{ product.price }}"
+               checked>
+      </div>
+    {% endfor %}
+  </div>
+
+  <h3>Total: <span id="total1">₹0</span></h3>
+  <button onclick="addFBT1()">Add Bundle</button>
+</div>
+
+<script>
+let items1=[];
+
+function calc1(){
+  let total=0;
+  items1=[];
+
+  document.querySelectorAll(".fbt-check").forEach(el=>{
+    if(el.checked){
+      total+=parseInt(el.dataset.price);
+      items1.push({id:el.dataset.id,quantity:1});
+    }
+  });
+
+  document.getElementById("total1").innerText="₹"+(total/100);
+}
+
+document.querySelectorAll(".fbt-check").forEach(e=>e.addEventListener("change",calc1));
+calc1();
+
+function addFBT1(){
+  fetch('/cart/add.js',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({items:items1})
+  }).then(()=>window.location='/cart');
+}
+</script>
+
+<style>
+.fbt-grid{display:flex;gap:15px;flex-wrap:wrap}
+.fbt-item{border:1px solid #eee;padding:10px;width:180px;text-align:center}
+</style>
+
+{% schema %}
+{
+  "name": "Classic Frequently Bought Together",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Frequently Bought Together"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Classic FBT"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,213 @@
+{% stylesheet %}
+.celebrity-wrap {
+  padding: 22px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 18px;
+  margin: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.celebrity-glow {
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,0,150,0.25), transparent);
+  filter: blur(30px);
+}
+
+.celebrity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.celebrity-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.celebrity-badge {
+  font-size: 11px;
+  background: #ff2bd6;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.celebrity-sub {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 15px;
+}
+
+.celebrity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.celebrity-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+  position: relative;
+}
+
+.celebrity-card:hover {
+  transform: translateY(-5px);
+  border-color: #ff2bd6;
+  box-shadow: 0 0 20px rgba(255, 0, 200, 0.25);
+}
+
+.celebrity-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.celebrity-info {
+  padding: 10px;
+}
+
+.celebrity-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.celebrity-look {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 3px;
+}
+
+.celebrity-price {
+  font-size: 13px;
+  font-weight: 900;
+  margin-top: 6px;
+  color: #00f5ff;
+}
+
+.celebrity-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  background: #ff2bd6;
+  color: #fff;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.celebrity-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff2bd6, #00f5ff);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .celebrity-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="celebrity-wrap">
+
+  <div class="celebrity-glow"></div>
+
+  <div class="celebrity-header">
+    <div class="celebrity-title">{{ section.settings.title }}</div>
+    <div class="celebrity-badge">{{ section.settings.badge }}</div>
+  </div>
+
+  <div class="celebrity-sub">{{ section.settings.subtitle }}</div>
+
+  <div class="celebrity-grid">
+
+    {% for block in section.blocks %}
+      <div class="celebrity-card">
+
+        <img src="{{ block.settings.image | img_url: '600x' }}">
+
+        <div class="celebrity-info">
+          <div class="celebrity-name">{{ block.settings.name }}</div>
+          <div class="celebrity-look">{{ block.settings.look }}</div>
+
+          <div class="celebrity-price">₹{{ block.settings.price }}</div>
+
+          <div class="celebrity-tag">{{ block.settings.tag }}</div>
+
+          <button class="celebrity-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Celebrity Inspired Sarees",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Celebrity Inspired Sarees",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "TRENDING LOOKS",
+      "label": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Recreate iconic celebrity fashion styles",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Get The Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Celebrity Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "look", "label": "Celebrity Look Name" },
+        { "type": "text", "id": "price", "label": "Price" },
+        { "type": "text", "id": "tag", "label": "Tag (e.g. Viral Look)" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Celebrity Inspired Sarees"
+    }
+  ]
+}
+{% endschema %}

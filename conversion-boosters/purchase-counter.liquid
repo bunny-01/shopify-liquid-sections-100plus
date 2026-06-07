@@ -1,0 +1,81 @@
+{% stylesheet %}
+.pc-bar {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 123, 255, 0.08);
+  border: 1px solid rgba(0, 123, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e90ff;
+}
+
+.pc-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1e90ff;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pc-number {
+  font-weight: 900;
+}
+
+.pc-msg {
+  font-size: 11px;
+  opacity: 0.8;
+}
+{% endstylesheet %}
+
+<div class="pc-bar">
+
+  <div class="pc-left">
+    <div class="pc-dot"></div>
+    <div>
+      <span class="pc-number">
+        {{ section.settings.count }}
+      </span>
+      people bought this in last 30 days
+    </div>
+  </div>
+
+  <div class="pc-msg">
+    Trending 🔥
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Purchase Counter PRO",
+  "settings": [
+    {
+      "type": "number",
+      "id": "count",
+      "default": 128,
+      "label": "Purchase Count"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purchase Counter PRO"
+    }
+  ]
+}
+{% endschema %}

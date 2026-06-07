@@ -1,0 +1,208 @@
+{% stylesheet %}
+.body-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.body-glow {
+  position: absolute;
+  top: -140px;
+  right: -140px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.body-header {
+  margin-bottom: 18px;
+}
+
+.body-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.body-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.body-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.body-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+}
+
+.body-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.body-content {
+  padding: 14px;
+}
+
+.body-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.body-desc {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.body-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+.body-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.body-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .body-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="body-section">
+
+  <div class="body-glow"></div>
+
+  <div class="body-header">
+    <div class="body-title">{{ section.settings.title }}</div>
+    <div class="body-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="body-grid">
+
+    {% for block in section.blocks %}
+      <div class="body-card">
+
+        {% if block.settings.image != blank %}
+          <img class="body-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="body-content">
+
+          <div class="body-name">{{ block.settings.title }}</div>
+          <div class="body-desc">{{ block.settings.description }}</div>
+
+          <div class="body-tag">{{ block.settings.tag }}</div>
+
+          <button class="body-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Body Type Recommendations PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Body Type Saree Guide",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Find the perfect saree for your body shape",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Style",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "body",
+      "name": "Body Type",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Reference Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Body Type (Hourglass / Pear / Apple / Slim / etc.)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Recommendation Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Body Type Recommendations PRO"
+    }
+  ]
+}
+{% endschema %}

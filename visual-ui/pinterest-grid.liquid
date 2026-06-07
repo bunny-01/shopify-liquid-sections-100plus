@@ -1,0 +1,145 @@
+{% stylesheet %}
+.pin-section {
+  padding: 28px;
+  background: #f8f8f8;
+  border-radius: 24px;
+  margin: 12px;
+  color: #111;
+}
+
+.pin-header {
+  margin-bottom: 18px;
+}
+
+.pin-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.pin-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.pin-grid {
+  column-count: 2;
+  column-gap: 10px;
+}
+
+.pin-item {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.pin-item img {
+  width: 100%;
+  display: block;
+  transition: 0.3s;
+}
+
+.pin-item:hover img {
+  transform: scale(1.05);
+}
+
+.pin-text {
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pin-tag {
+  font-size: 10px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+@media(min-width:768px){
+  .pin-grid {
+    column-count: 4;
+  }
+}
+{% endstylesheet %}
+
+<div class="pin-section">
+
+  <div class="pin-header">
+    <div class="pin-title">{{ section.settings.title }}</div>
+    <div class="pin-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="pin-grid">
+
+    {% for block in section.blocks %}
+      <div class="pin-item">
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="pin-text">
+          {{ block.settings.title }}
+          <div class="pin-tag">{{ block.settings.tag }}</div>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Pinterest Grid PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Style Inspiration",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Explore curated saree fashion moods",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pin",
+      "name": "Pin Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look Title"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Pinterest Grid PRO"
+    }
+  ]
+}
+{% endschema %}

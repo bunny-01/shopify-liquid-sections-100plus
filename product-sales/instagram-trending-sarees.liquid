@@ -1,0 +1,204 @@
+{% stylesheet %}
+.ig-wrap {
+  padding: 22px;
+  background: #fff;
+  border-radius: 18px;
+  margin: 10px;
+  color: #111;
+}
+
+.ig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ig-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.ig-badge {
+  font-size: 11px;
+  background: #ff2bd6;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.ig-sub {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-bottom: 15px;
+}
+
+.ig-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ig-card {
+  border: 1px solid #eee;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  transition: 0.25s;
+}
+
+.ig-card:hover {
+  transform: translateY(-3px);
+  border-color: #111;
+}
+
+.ig-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.ig-info {
+  padding: 10px;
+}
+
+.ig-user {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.ig-caption {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.ig-price {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.ig-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.ig-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff2bd6, #00f5ff);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .ig-feed {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .ig-img {
+    height: 240px;
+  }
+}
+{% endstylesheet %}
+
+<div class="ig-wrap">
+
+  <div class="ig-header">
+    <div class="ig-title">{{ section.settings.title }}</div>
+    <div class="ig-badge">{{ section.settings.badge }}</div>
+  </div>
+
+  <div class="ig-sub">{{ section.settings.subtitle }}</div>
+
+  <div class="ig-feed">
+
+    {% for block in section.blocks %}
+      <div class="ig-card">
+
+        <img class="ig-img" src="{{ block.settings.image | img_url: '800x' }}">
+
+        <div class="ig-info">
+
+          <div class="ig-user">@{{ block.settings.user }}</div>
+          <div class="ig-caption">{{ block.settings.caption }}</div>
+
+          <div class="ig-price">₹{{ block.settings.price }}</div>
+
+          <div class="ig-actions">
+            <span>❤ {{ block.settings.likes }} likes</span>
+            <span>💬 {{ block.settings.comments }} comments</span>
+          </div>
+
+          <button class="ig-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Instagram Trending Sarees",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Instagram Trending",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "VIRAL",
+      "label": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Most loved sarees on Instagram right now",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Instagram Post",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "user", "label": "Username" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "text", "id": "price", "label": "Price" },
+        { "type": "number", "id": "likes", "label": "Likes" },
+        { "type": "number", "id": "comments", "label": "Comments" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Instagram Trending Sarees"
+    }
+  ]
+}
+{% endschema %}

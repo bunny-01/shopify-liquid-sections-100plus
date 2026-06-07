@@ -1,0 +1,159 @@
+{% stylesheet %}
+.oc-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.oc-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.oc-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.oc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.oc-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.oc-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.oc-name {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.oc-tag {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.oc-btn {
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 8px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.oc-icon {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+@media(min-width:768px){
+  .oc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="oc-section">
+
+  <div class="oc-title">{{ section.settings.title }}</div>
+  <div class="oc-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="oc-grid">
+
+    {% for block in section.blocks %}
+
+      <div class="oc-card">
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="oc-icon">{{ block.settings.icon }}</div>
+
+          <div class="oc-info">
+            <div class="oc-name">{{ block.settings.title }}</div>
+            <div class="oc-tag">{{ block.settings.tag }}</div>
+          </div>
+        </div>
+
+        <a href="{{ block.settings.link }}" class="oc-btn">
+          Explore
+        </a>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "AI Occasion Picker PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Shop By Occasion",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Find the perfect saree for every moment",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Occasion Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Occasion Picker PRO"
+    }
+  ]
+}
+{% endschema %}

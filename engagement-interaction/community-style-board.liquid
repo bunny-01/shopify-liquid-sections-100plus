@@ -1,0 +1,162 @@
+{% stylesheet %}
+.cs-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.cs-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.cs-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.cs-grid {
+  column-count: 2;
+  column-gap: 10px;
+  margin-top: 18px;
+}
+
+.cs-card {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cs-card img {
+  width: 100%;
+  display: block;
+  border-radius: 16px;
+  transition: 0.3s ease;
+}
+
+.cs-card:hover img {
+  transform: scale(1.03);
+}
+
+.cs-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: #fff;
+}
+
+.cs-name {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.cs-tag {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.cs-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #d4af37;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+@media(min-width:768px){
+  .cs-grid {
+    column-count: 4;
+  }
+}
+{% endstylesheet %}
+
+<div class="cs-section">
+
+  <div class="cs-title">{{ section.settings.title }}</div>
+  <div class="cs-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="cs-grid">
+
+    {% for block in section.blocks %}
+
+      <div class="cs-card">
+
+        <div class="cs-badge">STYLE BOARD</div>
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '600x' }}">
+        {% endif %}
+
+        <div class="cs-overlay">
+          <div class="cs-name">{{ block.settings.title }}</div>
+          <div class="cs-tag">{{ block.settings.tag }}</div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Community Style Board PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Community Style Board",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Get inspired by real saree styling ideas",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "style",
+      "name": "Style Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Style Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Style Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Community Style Board PRO"
+    }
+  ]
+}
+{% endschema %}

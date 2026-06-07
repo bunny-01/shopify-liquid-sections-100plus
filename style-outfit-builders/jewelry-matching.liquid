@@ -1,0 +1,208 @@
+{% stylesheet %}
+.jewel-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.jewel-glow {
+  position: absolute;
+  top: -140px;
+  right: -140px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(212,175,55,0.22), transparent);
+  filter: blur(60px);
+}
+
+.jewel-header {
+  margin-bottom: 18px;
+}
+
+.jewel-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.jewel-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.jewel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.jewel-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.jewel-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 40px rgba(212,175,55,0.18);
+}
+
+.jewel-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.jewel-content {
+  padding: 14px;
+}
+
+.jewel-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.jewel-desc {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.jewel-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+.jewel-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.jewel-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .jewel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="jewel-section">
+
+  <div class="jewel-glow"></div>
+
+  <div class="jewel-header">
+    <div class="jewel-title">{{ section.settings.title }}</div>
+    <div class="jewel-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="jewel-grid">
+
+    {% for block in section.blocks %}
+      <div class="jewel-card">
+
+        {% if block.settings.image != blank %}
+          <img class="jewel-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="jewel-content">
+
+          <div class="jewel-name">{{ block.settings.title }}</div>
+          <div class="jewel-desc">{{ block.settings.description }}</div>
+
+          <div class="jewel-tag">{{ block.settings.tag }}</div>
+
+          <button class="jewel-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Jewelry Matching PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Jewelry Matching Guide",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Perfect jewelry combinations for your saree look",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Jewelry",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "jewelry",
+      "name": "Jewelry Set",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Jewelry Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Jewelry Type (Gold / Diamond / Temple / Kundan)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Style Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Occasion Tag (Bridal / Festive / Party)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Jewelry Matching PRO"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+{% stylesheet %}
+.sticky-atc {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9999;
+}
+
+.sticky-info {
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.sticky-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sticky-price {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.sticky-btn {
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .sticky-atc {
+    display: none;
+  }
+}
+{% endstylesheet %}
+
+<div class="sticky-atc">
+
+  <div class="sticky-info">
+    <div class="sticky-title">{{ product.title }}</div>
+    <div class="sticky-price">{{ product.price | money }}</div>
+  </div>
+
+  <button class="sticky-btn" onclick="document.querySelector('form[action*=\"cart/add\"]').submit();">
+    {{ section.settings.button_text }}
+  </button>
+
+</div>
+
+{% schema %}
+{
+  "name": "Sticky Add to Cart PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Add to Cart",
+      "label": "Button Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sticky Add to Cart PRO"
+    }
+  ]
+}
+{% endschema %}

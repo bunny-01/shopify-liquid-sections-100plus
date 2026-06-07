@@ -1,0 +1,185 @@
+{% stylesheet %}
+.trend-wrap {
+  padding: 22px;
+  background: #0d0d0d;
+  color: #fff;
+  border-radius: 18px;
+  margin: 10px;
+}
+
+.trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.trend-title {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.trend-badge {
+  font-size: 11px;
+  background: #ff3b3b;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.trend-sub {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 15px;
+}
+
+.trend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trend-card {
+  display: flex;
+  gap: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.trend-card:hover {
+  transform: translateY(-3px);
+  border-color: #ff3b3b;
+}
+
+.trend-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.trend-info {
+  flex: 1;
+  padding: 10px 10px 10px 0;
+}
+
+.rank {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffcc00;
+}
+
+.trend-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.trend-price {
+  font-size: 13px;
+  color: #00ffb3;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.trend-meter {
+  margin-top: 8px;
+  height: 6px;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.trend-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff3b3b, #ffcc00);
+}
+
+@media(min-width:768px){
+  .trend-list {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .trend-card {
+    flex-direction: row;
+  }
+}
+{% endstylesheet %}
+
+<div class="trend-wrap">
+
+  <div class="trend-header">
+    <div class="trend-title">{{ section.settings.title }}</div>
+    <div class="trend-badge">{{ section.settings.badge }}</div>
+  </div>
+
+  <div class="trend-sub">{{ section.settings.subtitle }}</div>
+
+  <div class="trend-list">
+    {% for block in section.blocks %}
+      <div class="trend-card">
+
+        <img class="trend-img" src="{{ block.settings.image | img_url: '400x' }}">
+
+        <div class="trend-info">
+          <div class="rank">#{{ forloop.index }} Trending</div>
+          <div class="trend-name">{{ block.settings.name }}</div>
+          <div class="trend-price">₹{{ block.settings.price }}</div>
+
+          <div class="trend-meter">
+            <div class="trend-fill" style="width: {{ block.settings.popularity }}%;"></div>
+          </div>
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Trending Sarees This Week",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Trending Sarees",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "HOT NOW",
+      "label": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Most loved sarees this week",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "price", "label": "Price" },
+        { "type": "range", "id": "popularity", "label": "Popularity %", "min": 10, "max": 100, "step": 5, "default": 70 }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Trending Sarees This Week"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,154 @@
+{% stylesheet %}
+.chat-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+}
+
+.chat-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.chat-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.chat-msg {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.user {
+  text-align: right;
+  color: #d4af37;
+  font-weight: 700;
+}
+
+.bot {
+  text-align: left;
+  opacity: 0.9;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.chat-input button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+}
+{% endstylesheet %}
+
+<div class="chat-section">
+
+  <div class="chat-title">{{ section.settings.title }}</div>
+  <div class="chat-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div id="chatBox" class="chat-box">
+
+    <div class="chat-msg bot">
+      👗 Hello! I’m your AI Fashion Assistant. Ask me anything like “best wedding saree” or “party look”.
+    </div>
+
+  </div>
+
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="Ask your stylist..." />
+    <button onclick="sendMsg()">Send</button>
+  </div>
+
+</div>
+
+<script>
+function sendMsg() {
+  const input = document.getElementById("chatInput");
+  const chatBox = document.getElementById("chatBox");
+
+  const userText = input.value;
+  if(!userText) return;
+
+  const userMsg = document.createElement("div");
+  userMsg.className = "chat-msg user";
+  userMsg.innerText = userText;
+  chatBox.appendChild(userMsg);
+
+  const botMsg = document.createElement("div");
+  botMsg.className = "chat-msg bot";
+
+  if(userText.toLowerCase().includes("wedding")) {
+    botMsg.innerText = "💍 I recommend rich silk bridal sarees with heavy embroidery and gold tones.";
+  }
+  else if(userText.toLowerCase().includes("party")) {
+    botMsg.innerText = "✨ Try lightweight designer sarees with modern prints for a stylish party look.";
+  }
+  else if(userText.toLowerCase().includes("festival")) {
+    botMsg.innerText = "🎉 Bright festive sarees with traditional patterns will suit you perfectly.";
+  }
+  else {
+    botMsg.innerText = "👗 I suggest exploring our curated collections based on your style preference.";
+  }
+
+  chatBox.appendChild(botMsg);
+
+  input.value = "";
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+{% schema %}
+{
+  "name": "AI Fashion Chat PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "AI Fashion Assistant",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Talk to your personal saree stylist",
+      "label": "Subtitle"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Fashion Chat PRO"
+    }
+  ]
+}
+{% endschema %} 

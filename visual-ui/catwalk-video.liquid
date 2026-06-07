@@ -1,0 +1,158 @@
+{% stylesheet %}
+.cw-section {
+  padding: 30px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  text-align: center;
+}
+
+.cw-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.cw-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.cw-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.cw-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #111;
+}
+
+.cw-video {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+.cw-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+}
+
+.cw-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.cw-tag {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.cw-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #d4af37;
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+@media(min-width:768px){
+  .cw-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="cw-section">
+
+  <div class="cw-title">{{ section.settings.title }}</div>
+  <div class="cw-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="cw-grid">
+
+    {% for block in section.blocks %}
+      <div class="cw-card">
+
+        <div class="cw-badge">RUNWAY</div>
+
+        {% if block.settings.video != blank %}
+          <video class="cw-video" autoplay muted loop playsinline>
+            <source src="{{ block.settings.video }}" type="video/mp4">
+          </video>
+        {% endif %}
+
+        <div class="cw-overlay">
+          <div class="cw-name">{{ block.settings.title }}</div>
+          <div class="cw-tag">{{ block.settings.tag }}</div>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Catwalk Video PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Runway Collection",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Luxury saree fashion on the runway",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "runway",
+      "name": "Runway Video",
+      "settings": [
+        {
+          "type": "url",
+          "id": "video",
+          "label": "Video URL (MP4)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Catwalk Video PRO"
+    }
+  ]
+}
+{% endschema %}

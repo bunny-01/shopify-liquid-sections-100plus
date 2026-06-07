@@ -1,0 +1,157 @@
+{% stylesheet %}
+.sq-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.sq-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.sq-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.sq-box {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.05);
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.sq-question {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.sq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sq-btn {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.sq-btn:hover {
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+}
+
+.sq-result {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(212,175,55,0.1);
+  border: 1px solid rgba(212,175,55,0.3);
+  display: none;
+}
+
+.sq-result h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.sq-result p {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+{% endstylesheet %}
+
+<div class="sq-section">
+
+  <div class="sq-title">{{ section.settings.title }}</div>
+  <div class="sq-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="sq-box">
+
+    <div class="sq-question">What is your saree vibe?</div>
+
+    <div class="sq-options">
+      <button class="sq-btn" onclick="sqResult('royal')">Royal Queen Look 👑</button>
+      <button class="sq-btn" onclick="sqResult('modern')">Modern Chic ✨</button>
+      <button class="sq-btn" onclick="sqResult('traditional')">Traditional Elegance 🌸</button>
+      <button class="sq-btn" onclick="sqResult('bold')">Bold & Glamorous 🔥</button>
+    </div>
+
+    <div id="sqResult" class="sq-result">
+      <h3 id="sqTitle"></h3>
+      <p id="sqText"></p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function sqResult(type) {
+  const box = document.getElementById("sqResult");
+  const title = document.getElementById("sqTitle");
+  const text = document.getElementById("sqText");
+
+  box.style.display = "block";
+
+  if(type === "royal") {
+    title.innerText = "Royal Queen Style 👑";
+    text.innerText = "Rich silk sarees with heavy zari work and deep royal tones suit you best.";
+  }
+
+  if(type === "modern") {
+    title.innerText = "Modern Chic Style ✨";
+    text.innerText = "Go for minimal, lightweight designer sarees with elegant modern patterns.";
+  }
+
+  if(type === "traditional") {
+    title.innerText = "Traditional Elegance 🌸";
+    text.innerText = "Classic silk sarees with heritage designs are perfect for your personality.";
+  }
+
+  if(type === "bold") {
+    title.innerText = "Bold Glam Style 🔥";
+    text.innerText = "Bright, statement sarees with strong designs will match your energy.";
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Saree Style Quiz PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Discover Your Saree Personality",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Find the style that matches your vibe",
+      "label": "Subtitle"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Saree Style Quiz PRO"
+    }
+  ]
+}
+{% endschema %}

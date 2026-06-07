@@ -1,0 +1,257 @@
+{% stylesheet %}
+.mix-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mix-glow {
+  position: absolute;
+  top: -140px;
+  right: -140px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.mix-header {
+  margin-bottom: 18px;
+}
+
+.mix-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.mix-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.mix-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.mix-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 14px;
+  transition: 0.3s;
+}
+
+.mix-card:hover {
+  transform: translateY(-5px);
+  border-color: #d4af37;
+}
+
+.mix-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mix-preview div {
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mix-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mix-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.mix-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.mix-tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mix-tag {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+.mix-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mix-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .mix-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="mix-section">
+
+  <div class="mix-glow"></div>
+
+  <div class="mix-header">
+    <div class="mix-title">{{ section.settings.title }}</div>
+    <div class="mix-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="mix-grid">
+
+    {% for block in section.blocks %}
+      <div class="mix-card">
+
+        <div class="mix-preview">
+
+          {% if block.settings.saree != blank %}
+            <div><img src="{{ block.settings.saree.featured_image | img_url: '600x' }}"></div>
+          {% else %}
+            <div><img src="{{ block.settings.saree_image | img_url: '600x' }}"></div>
+          {% endif %}
+
+          {% if block.settings.blouse != blank %}
+            <div><img src="{{ block.settings.blouse.featured_image | img_url: '600x' }}"></div>
+          {% else %}
+            <div><img src="{{ block.settings.blouse_image | img_url: '600x' }}"></div>
+          {% endif %}
+
+        </div>
+
+        <div class="mix-name">{{ block.settings.title }}</div>
+        <div class="mix-desc">{{ block.settings.description }}</div>
+
+        <div class="mix-tags">
+          <span class="mix-tag">{{ block.settings.color_tag }}</span>
+          <span class="mix-tag">{{ block.settings.fabric_tag }}</span>
+          <span class="mix-tag">{{ block.settings.occasion_tag }}</span>
+        </div>
+
+        <button class="mix-btn">{{ section.settings.button_text }}</button>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Mix & Match Tool PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Mix & Match Saree Blouse",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Find perfect combinations for your style and occasion",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Try This Combination",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo",
+      "name": "Combination",
+      "settings": [
+        {
+          "type": "product",
+          "id": "saree",
+          "label": "Saree Product"
+        },
+        {
+          "type": "product",
+          "id": "blouse",
+          "label": "Blouse Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "saree_image",
+          "label": "Fallback Saree Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "blouse_image",
+          "label": "Fallback Blouse Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Combination Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "color_tag",
+          "label": "Color Tag"
+        },
+        {
+          "type": "text",
+          "id": "fabric_tag",
+          "label": "Fabric Tag"
+        },
+        {
+          "type": "text",
+          "id": "occasion_tag",
+          "label": "Occasion Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Mix & Match Tool PRO"
+    }
+  ]
+}
+{% endschema %} 

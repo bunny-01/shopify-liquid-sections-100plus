@@ -1,0 +1,190 @@
+{% stylesheet %}
+.ba-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  text-align: center;
+  position: relative;
+}
+
+.ba-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.ba-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.ba-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.ba-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ba-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.ba-label {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px;
+  background: rgba(0,0,0,0.6);
+}
+
+.ba-content {
+  padding: 14px;
+}
+
+.ba-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.ba-desc {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.ba-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+@media(min-width:768px){
+  .ba-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="ba-section">
+
+  <div class="ba-title">{{ section.settings.title }}</div>
+  <div class="ba-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="ba-grid">
+
+    {% for block in section.blocks %}
+      <div class="ba-card">
+
+        <div class="ba-images">
+
+          {% if block.settings.before != blank %}
+            <div>
+              <img class="ba-img" src="{{ block.settings.before | img_url: '900x' }}">
+              <div class="ba-label">Before</div>
+            </div>
+          {% endif %}
+
+          {% if block.settings.after != blank %}
+            <div>
+              <img class="ba-img" src="{{ block.settings.after | img_url: '900x' }}">
+              <div class="ba-label">After</div>
+            </div>
+          {% endif %}
+
+        </div>
+
+        <div class="ba-content">
+
+          <div class="ba-name">{{ block.settings.title }}</div>
+          <div class="ba-desc">{{ block.settings.description }}</div>
+
+          <div class="ba-tag">{{ block.settings.tag }}</div>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Before After Styling PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Style Transformation",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "See how styling changes the entire look",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "transform",
+      "name": "Before After",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "before",
+          "label": "Before Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "after",
+          "label": "After Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Transformation Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Before After Styling PRO"
+    }
+  ]
+}
+{% endschema %}

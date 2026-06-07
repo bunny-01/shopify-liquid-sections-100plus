@@ -1,0 +1,150 @@
+{% stylesheet %}
+.rv-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #ffffff, #f7f7f7);
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.rv-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.rv-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.rv-wrapper {
+  margin-top: 18px;
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rv-card {
+  min-width: 260px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  padding: 14px;
+  scroll-snap-align: start;
+}
+
+.rv-stars {
+  color: #d4af37;
+  font-size: 14px;
+}
+
+.rv-text {
+  font-size: 12px;
+  margin-top: 8px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.rv-name {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.rv-tag {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.rv-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+{% endstylesheet %}
+
+<div class="rv-section">
+
+  <div class="rv-title">{{ section.settings.title }}</div>
+  <div class="rv-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="rv-wrapper">
+
+    {% for block in section.blocks %}
+
+      <div class="rv-card">
+
+        <div class="rv-stars">★★★★★</div>
+
+        <div class="rv-text">
+          {{ block.settings.review }}
+        </div>
+
+        <div class="rv-name">{{ block.settings.name }}</div>
+        <div class="rv-tag">{{ block.settings.location }}</div>
+
+        <div class="rv-badge">VERIFIED BUYER</div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Customer Reviews Slider PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "What Our Customers Say",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Real feedback from verified buyers",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review Text"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Customer Reviews Slider PRO"
+    }
+  ]
+}
+{% endschema %}

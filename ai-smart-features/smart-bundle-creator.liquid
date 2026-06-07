@@ -1,0 +1,166 @@
+{% stylesheet %}
+.sb-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.sb-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.sb-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.sb-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.sb-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.sb-img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.sb-info {
+  flex: 1;
+}
+
+.sb-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.sb-tag {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.sb-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.sb-btn {
+  margin-top: 8px;
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 11px;
+  background: #d4af37;
+  color: #000;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+.sb-total {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media(min-width:768px){
+  .sb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="sb-section">
+
+  <div class="sb-title">{{ section.settings.title }}</div>
+  <div class="sb-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="sb-grid">
+
+    {% assign bundle = collections[section.settings.collection].products | limit: 3 %}
+
+    {% for product in bundle %}
+
+      <div class="sb-card">
+
+        {% if product.featured_image %}
+          <img class="sb-img" src="{{ product.featured_image | img_url: '300x' }}">
+        {% endif %}
+
+        <div class="sb-info">
+          <div class="sb-name">{{ product.title }}</div>
+          <div class="sb-tag">{{ product.type }}</div>
+          <div class="sb-badge">BUNDLE ITEM</div>
+
+          <a href="{{ product.url }}" class="sb-btn">
+            View Product
+          </a>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <div class="sb-total">
+    🎁 Complete Look Recommended by AI Stylist — Save more when bought together
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Smart Bundle Creator PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Complete Your Look",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "AI curated outfit bundle for you",
+      "label": "Subtitle"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Bundle Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Smart Bundle Creator PRO"
+    }
+  ]
+}
+{% endschema %}

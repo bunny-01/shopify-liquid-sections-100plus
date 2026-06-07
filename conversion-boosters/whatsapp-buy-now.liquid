@@ -1,0 +1,85 @@
+{% stylesheet %}
+.wa-wrapper {
+  margin-top: 12px;
+}
+
+.wa-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(90deg, #25D366, #128C7E);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.2s ease;
+}
+
+.wa-btn:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+.wa-icon {
+  font-size: 16px;
+}
+
+.wa-sub {
+  font-size: 11px;
+  opacity: 0.6;
+  text-align: center;
+  margin-top: 6px;
+}
+{% endstylesheet %}
+
+<div class="wa-wrapper">
+
+  <a 
+    class="wa-btn"
+    target="_blank"
+    href="https://wa.me/{{ section.settings.phone }}?text=Hello%20I%20am%20interested%20in%20this%20product:%20{{ product.title | url_encode }}%20-%20Price:%20{{ product.price | money | url_encode }}"
+  >
+    <span class="wa-icon">📲</span>
+    {{ section.settings.button_text }}
+  </a>
+
+  <div class="wa-sub">
+    {{ section.settings.sub_text }}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "WhatsApp Buy Now PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "WhatsApp Number (with country code)",
+      "default": "919999999999"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Buy on WhatsApp",
+      "label": "Button Text"
+    },
+    {
+      "type": "text",
+      "id": "sub_text",
+      "default": "Talk to stylist • Get instant help • Confirm order on chat",
+      "label": "Sub Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "WhatsApp Buy Now PRO"
+    }
+  ]
+}
+{% endschema %}

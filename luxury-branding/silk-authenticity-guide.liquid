@@ -1,0 +1,197 @@
+{% stylesheet %}
+.material-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 22px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.material-header {
+  margin-bottom: 18px;
+}
+
+.material-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.material-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.material-card {
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 16px;
+  background: #fafafa;
+  transition: 0.3s;
+}
+
+.material-card:hover {
+  border-color: #d4af37;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.material-name {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.material-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.material-bar {
+  height: 6px;
+  background: #eee;
+  border-radius: 50px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.material-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  width: 80%;
+}
+
+.material-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff3cd;
+  color: #7a5c3a;
+  border: 1px solid #f0d98a;
+}
+
+.material-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .material-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="material-section">
+
+  <div class="material-header">
+    <div class="material-title">{{ section.settings.title }}</div>
+    <div class="material-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="material-grid">
+
+    {% for block in section.blocks %}
+      <div class="material-card">
+
+        <div class="material-name">{{ block.settings.material }}</div>
+
+        <div class="material-desc">
+          {{ block.settings.description }}
+        </div>
+
+        <div class="material-bar">
+          <div class="material-fill" style="width: {{ block.settings.level }}%;"></div>
+        </div>
+
+        <div class="material-tag">{{ block.settings.tag }}</div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+  <button class="material-btn">{{ section.settings.button_text }}</button>
+
+</div>
+
+{% schema %}
+{
+  "name": "Material Quality PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Material Quality",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Verified premium fabrics used in every saree",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Explore Fabrics",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "Material Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "material",
+          "label": "Material Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "range",
+          "id": "level",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "default": 80,
+          "label": "Quality Level (%)"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag (e.g. Premium / Handwoven / Export Quality)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Material Quality PRO"
+    }
+  ]
+}
+{% endschema %}

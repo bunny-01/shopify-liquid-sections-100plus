@@ -1,0 +1,147 @@
+{% stylesheet %}
+.cf-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.cf-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.cf-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.cf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cf-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 900;
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+.cf-card:hover {
+  transform: scale(1.05);
+}
+
+.cf-label {
+  font-size: 14px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.cf-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #fff;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Color themes */
+.red { background: linear-gradient(135deg, #ff3b3b, #8b0000); }
+.blue { background: linear-gradient(135deg, #3b82f6, #1e3a8a); }
+.green { background: linear-gradient(135deg, #22c55e, #065f46); }
+.gold { background: linear-gradient(135deg, #d4af37, #b8860b); }
+.pink { background: linear-gradient(135deg, #ec4899, #9d174d); }
+.purple { background: linear-gradient(135deg, #a855f7, #4c1d95); }
+
+@media(min-width:768px){
+  .cf-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="cf-section">
+
+  <div class="cf-title">{{ section.settings.title }}</div>
+  <div class="cf-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="cf-grid">
+
+    {% for block in section.blocks %}
+
+      <a href="{{ block.settings.link }}" class="cf-card {{ block.settings.color }}">
+
+        <div class="cf-badge">SHOP</div>
+
+        <div class="cf-label">{{ block.settings.title }}</div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Color Filter PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Shop by Color",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Find sarees that match your mood & style",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "color",
+      "name": "Color Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Color Name"
+        },
+        {
+          "type": "text",
+          "id": "color",
+          "label": "CSS Class (red, blue, green, gold, pink, purple)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Color Filter PRO"
+    }
+  ]
+}
+{% endschema %}

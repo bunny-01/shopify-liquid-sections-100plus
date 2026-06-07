@@ -1,0 +1,200 @@
+{% stylesheet %}
+.bridal-wrap {
+  padding: 28px;
+  background: linear-gradient(135deg, #fffaf3, #ffffff);
+  border-radius: 22px;
+  margin: 10px;
+  color: #111;
+  position: relative;
+}
+
+.bridal-glow {
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(212,175,55,0.25), transparent);
+  filter: blur(30px);
+}
+
+.bridal-header {
+  margin-bottom: 12px;
+}
+
+.bridal-title {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.bridal-sub {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+.bridal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.bridal-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #f0e6d6;
+  transition: 0.3s;
+}
+
+.bridal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  border-color: #d4af37;
+}
+
+.bridal-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.bridal-info {
+  padding: 16px;
+}
+
+.bridal-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.bridal-desc {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-top: 5px;
+}
+
+.bridal-price {
+  font-size: 18px;
+  font-weight: 900;
+  margin-top: 10px;
+  color: #b8860b;
+}
+
+.bridal-tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  background: #d4af37;
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.bridal-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bridal-btn:hover {
+  background: #000;
+  transform: scale(1.01);
+}
+
+@media(min-width:768px){
+  .bridal-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="bridal-wrap">
+
+  <div class="bridal-glow"></div>
+
+  <div class="bridal-header">
+    <div class="bridal-title">{{ section.settings.title }}</div>
+    <div class="bridal-sub">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="bridal-grid">
+
+    {% for block in section.blocks %}
+      <div class="bridal-card">
+
+        <img class="bridal-img" src="{{ block.settings.image | img_url: '900x' }}">
+
+        <div class="bridal-info">
+          <div class="bridal-name">{{ block.settings.name }}</div>
+          <div class="bridal-desc">{{ block.settings.description }}</div>
+
+          <div class="bridal-price">₹{{ block.settings.price }}</div>
+
+          <div class="bridal-tag">{{ block.settings.tag }}</div>
+
+          <button class="bridal-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Bridal Saree Showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Bridal Saree Collection",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Luxury handcrafted bridal sarees for your special day",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "View Bridal Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Bridal Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "description", "label": "Short Description" },
+        { "type": "text", "id": "price", "label": "Price" },
+        { "type": "text", "id": "tag", "label": "Tag (e.g. Premium Bridal)" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Bridal Saree Showcase"
+    }
+  ]
+}
+{% endschema %}

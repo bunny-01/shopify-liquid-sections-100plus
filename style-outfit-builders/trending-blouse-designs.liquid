@@ -1,0 +1,195 @@
+{% stylesheet %}
+.blouse-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #ffffff, #f7f7f7);
+  border-radius: 24px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.blouse-header {
+  margin-bottom: 18px;
+}
+
+.blouse-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.blouse-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.blouse-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.blouse-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.blouse-card:hover {
+  transform: translateY(-4px);
+  border-color: #d4af37;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.blouse-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.blouse-content {
+  padding: 14px;
+}
+
+.blouse-name {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.blouse-desc {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.blouse-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+.blouse-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.blouse-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .blouse-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="blouse-section">
+
+  <div class="blouse-header">
+    <div class="blouse-title">{{ section.settings.title }}</div>
+    <div class="blouse-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="blouse-grid">
+
+    {% for block in section.blocks %}
+      <div class="blouse-card">
+
+        {% if block.settings.image != blank %}
+          <img class="blouse-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="blouse-content">
+
+          <div class="blouse-name">{{ block.settings.title }}</div>
+          <div class="blouse-desc">{{ block.settings.description }}</div>
+
+          <div class="blouse-tag">{{ block.settings.tag }}</div>
+
+          <button class="blouse-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Trending Blouse Designs PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Trending Blouse Designs",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Most popular blouse styles this season",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop This Blouse",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "blouse",
+      "name": "Blouse Design",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Blouse Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Blouse Style Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Trend Tag (Viral / New / Hot)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Trending Blouse Designs PRO"
+    }
+  ]
+}
+{% endschema %}

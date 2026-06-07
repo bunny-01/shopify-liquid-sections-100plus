@@ -1,0 +1,95 @@
+{% stylesheet %}
+.sw-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  text-align: center;
+}
+
+.sw-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.sw-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.sw-wheel {
+  margin: 20px auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 8px solid #d4af37;
+  position: relative;
+  overflow: hidden;
+  transition: transform 3s ease;
+}
+
+.sw-pointer {
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 20px solid #d4af37;
+  margin: 0 auto;
+}
+
+.sw-btn {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.sw-result {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 900;
+  display: none;
+}
+{% endstylesheet %}
+
+<div class="sw-section">
+
+  <div class="sw-title">{{ section.settings.title }}</div>
+  <div class="sw-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="sw-pointer"></div>
+
+  <div class="sw-wheel" id="wheel"></div>
+
+  <button class="sw-btn" onclick="spinWheel()">SPIN TO WIN 🎡</button>
+
+  <div class="sw-result" id="result">You Won 20% OFF 🎉</div>
+
+</div>
+
+<script>
+let spinning = false;
+
+function spinWheel(){
+  if(spinning) return;
+  spinning = true;
+
+  let wheel = document.getElementById("wheel");
+  let result = document.getElementById("result");
+
+  let degrees = 1440 + Math.floor(Math.random() * 360);
+  wheel.style.transform = "rotate(" + degrees + "deg)";
+
+  setTimeout(() => {
+    result.style.display = "block";
+    spinning = false;
+  }, 3200);
+}
+</script>

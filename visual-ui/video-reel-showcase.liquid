@@ -1,0 +1,164 @@
+{% stylesheet %}
+.reel-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.reel-header {
+  margin-bottom: 18px;
+}
+
+.reel-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.reel-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.reel-grid {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+.reel-card {
+  min-width: 75%;
+  height: 420px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: center;
+  background: #111;
+}
+
+.reel-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+}
+
+.reel-name {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.reel-tag {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.reel-play {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.6);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+@media(min-width:768px){
+  .reel-card {
+    min-width: 40%;
+  }
+}
+{% endstylesheet %}
+
+<div class="reel-section">
+
+  <div class="reel-header">
+    <div class="reel-title">{{ section.settings.title }}</div>
+    <div class="reel-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="reel-grid">
+
+    {% for block in section.blocks %}
+      <div class="reel-card">
+
+        {% if block.settings.video != blank %}
+          <video autoplay muted loop playsinline>
+            <source src="{{ block.settings.video }}" type="video/mp4">
+          </video>
+        {% endif %}
+
+        <div class="reel-play">▶ Reel</div>
+
+        <div class="reel-overlay">
+          <div class="reel-name">{{ block.settings.title }}</div>
+          <div class="reel-tag">{{ block.settings.tag }}</div>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Video Reel Showcase PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Style in Motion",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Watch how our sarees look in real life",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Reel Item",
+      "settings": [
+        {
+          "type": "url",
+          "id": "video",
+          "label": "Video URL (MP4)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Reel Title"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Video Reel Showcase PRO"
+    }
+  ]
+}
+{% endschema %}

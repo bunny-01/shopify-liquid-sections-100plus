@@ -1,0 +1,88 @@
+{% stylesheet %}
+.tk-section {
+  background: #000;
+  color: #fff;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+
+.tk-card {
+  height: 100vh;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tk-card img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.tk-overlay {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.tk-title {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.tk-price {
+  color: #d4af37;
+  font-weight: 900;
+  margin-top: 5px;
+}
+
+.tk-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  border: none;
+  border-radius: 10px;
+}
+
+.tk-like {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+{% endstylesheet %}
+
+<div class="tk-section">
+
+  {% for product in collections.all.products limit: 10 %}
+
+    <div class="tk-card">
+
+      <img src="{{ product.featured_image | img_url: '900x' }}">
+
+      <div class="tk-like">❤</div>
+
+      <div class="tk-overlay">
+
+        <div class="tk-title">{{ product.title }}</div>
+        <div class="tk-price">{{ product.price | money }}</div>
+
+        <button class="tk-btn">Add to Cart</button>
+
+      </div>
+
+    </div>
+
+  {% endfor %}
+
+</div>

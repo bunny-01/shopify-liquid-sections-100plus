@@ -1,0 +1,151 @@
+{% stylesheet %}
+.cm-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #ffffff, #f7f7f7);
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.cm-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.cm-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.cm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cm-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid #eee;
+  background: #fff;
+}
+
+.cm-swatch {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.cm-info {
+  flex: 1;
+}
+
+.cm-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.cm-tag {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.cm-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+@media(min-width:768px){
+  .cm-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="cm-section">
+
+  <div class="cm-title">{{ section.settings.title }}</div>
+  <div class="cm-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="cm-grid">
+
+    {% for block in section.blocks %}
+
+      <div class="cm-card">
+
+        <div class="cm-swatch" style="background: {{ block.settings.color }};"></div>
+
+        <div class="cm-info">
+          <div class="cm-name">{{ block.settings.title }}</div>
+          <div class="cm-tag">{{ block.settings.tag }}</div>
+          <div class="cm-badge">AI MATCH</div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "AI Color Matcher PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Perfect Color Matches",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "AI suggested color combinations for your look",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "color",
+      "name": "Color Match",
+      "settings": [
+        {
+          "type": "color",  
+          "id": "color",
+          "label": "Color Swatch"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Combination Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "AI Color Matcher PRO"
+    }
+  ]
+}
+{% endschema %}

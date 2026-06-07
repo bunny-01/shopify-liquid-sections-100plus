@@ -1,0 +1,87 @@
+<div class="trend-fbt">
+  <h2>🔥 {{ section.settings.title }}</h2>
+
+  <div class="trend-list">
+    {% for block in section.blocks %}
+      {% assign product = all_products[block.settings.product] %}
+
+      <div class="trend-card">
+        <img src="{{ product.featured_image | img_url: '300x' }}">
+        <p>{{ product.title }}</p>
+        <strong>{{ product.price | money }}</strong>
+
+        <button class="trend-btn"
+                data-id="{{ product.selected_or_first_available_variant.id }}"
+                data-price="{{ product.price }}">
+          Add +
+        </button>
+      </div>
+    {% endfor %}
+  </div>
+
+  <h3>Total: <span id="trendTotal">₹0</span></h3>
+  <button onclick="addTrend()">Buy Now</button>
+</div>
+
+<script>
+let trendItems=[];
+
+document.querySelectorAll(".trend-btn").forEach(btn=>{
+  btn.addEventListener("click",function(){
+    trendItems.push({
+      id:this.dataset.id,
+      quantity:1
+    });
+
+    let total=trendItems.length*parseInt(this.dataset.price);
+    document.getElementById("trendTotal").innerText="₹"+(total/100);
+  });
+});
+
+function addTrend(){
+  fetch('/cart/add.js',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({items:trendItems})
+  }).then(()=>window.location='/cart');
+}
+</script>
+
+<style>
+.trend-list{display:flex;gap:15px;overflow-x:auto}
+.trend-card{min-width:200px;border:1px solid #eee;padding:10px;border-radius:10px}
+.trend-card img{width:100%}
+.trend-btn{background:black;color:white;padding:5px 10px;border:none}
+</style>
+
+{% schema %}
+{
+  "name": "Trending Frequently Bought Together",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Trending Saree Combos 🔥"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trending FBT"
+    }
+  ]
+}
+{% endschema %}

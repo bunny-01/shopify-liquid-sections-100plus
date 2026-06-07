@@ -1,0 +1,128 @@
+{% stylesheet %}
+.sp-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+  text-align: center;
+}
+
+.sp-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.sp-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.sp-card {
+  width: 280px;
+  height: 420px;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.sp-card img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+
+.sp-info {
+  padding: 10px;
+}
+
+.sp-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.sp-price {
+  font-size: 12px;
+  color: #d4af37;
+  margin-top: 4px;
+}
+
+.sp-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sp-btn {
+  width: 48%;
+  padding: 8px;
+  border: none;
+  font-weight: 900;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.like {
+  background: #22c55e;
+  color: #fff;
+}
+
+.dislike {
+  background: #ef4444;
+  color: #fff;
+}
+{% endstylesheet %}
+
+<div class="sp-section">
+
+  <div class="sp-title">{{ section.settings.title }}</div>
+  <div class="sp-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div id="cardContainer">
+
+    {% for product in collections.all.products limit: 5 %}
+
+      <div class="sp-card" id="card-{{ forloop.index }}">
+
+        <img src="{{ product.featured_image | img_url: '600x' }}">
+
+        <div class="sp-info">
+          <div class="sp-name">{{ product.title }}</div>
+          <div class="sp-price">{{ product.price | money }}</div>
+
+          <div class="sp-actions">
+            <button class="sp-btn like" onclick="swipe('like', {{ forloop.index }})">Like</button>
+            <button class="sp-btn dislike" onclick="swipe('nope', {{ forloop.index }})">Skip</button>
+          </div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+<script>
+function swipe(action, id){
+  const card = document.getElementById("card-" + id);
+
+  if(action === "like"){
+    card.style.transform = "translateX(300px) rotate(20deg)";
+    card.style.opacity = "0";
+  } else {
+    card.style.transform = "translateX(-300px) rotate(-20deg)";
+    card.style.opacity = "0";
+  }
+
+  setTimeout(() => {
+    card.style.display = "none";
+  }, 300);
+}
+</script>

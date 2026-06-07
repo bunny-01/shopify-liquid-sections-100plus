@@ -1,0 +1,151 @@
+{% stylesheet %}
+.cg-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.cg-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.cg-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.cg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cg-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 140px;
+  background: #111;
+}
+
+.cg-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+  opacity: 0.85;
+}
+
+.cg-card:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.cg-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+.cg-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #d4af37;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+@media(min-width:768px){
+  .cg-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="cg-section">
+
+  <div class="cg-title">{{ section.settings.title }}</div>
+  <div class="cg-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="cg-grid">
+
+    {% for block in section.blocks %}
+
+      <a href="{{ block.settings.link }}" class="cg-card">
+
+        <div class="cg-badge">SHOP</div>
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '600x' }}">
+        {% endif %}
+
+        <div class="cg-label">{{ block.settings.title }}</div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Category Grid PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Shop by Category",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Explore our curated saree collections",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Category Grid PRO"
+    }
+  ]
+}
+{% endschema %}

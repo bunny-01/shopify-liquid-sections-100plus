@@ -1,0 +1,201 @@
+{% stylesheet %}
+.handloom-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #f6f1e7, #fff);
+  border-radius: 22px;
+  margin: 12px;
+  color: #111;
+  position: relative;
+}
+
+.handloom-header {
+  margin-bottom: 16px;
+}
+
+.handloom-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.handloom-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.handloom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.handloom-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: 0.3s ease;
+}
+
+.handloom-card:hover {
+  transform: translateY(-5px);
+  border-color: #b08968;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+}
+
+.handloom-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.handloom-content {
+  padding: 14px;
+}
+
+.handloom-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.handloom-story {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.handloom-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  background: #f3e7d3;
+  color: #7a5c3a;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #e5d3b3;
+}
+
+.handloom-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media(min-width:768px){
+  .handloom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="handloom-section">
+
+  <div class="handloom-header">
+    <div class="handloom-title">{{ section.settings.title }}</div>
+    <div class="handloom-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="handloom-grid">
+
+    {% for block in section.blocks %}
+      <div class="handloom-card">
+
+        {% if block.settings.product != blank %}
+          <img class="handloom-image" src="{{ block.settings.product.featured_image | img_url: '900x' }}">
+          <div class="handloom-content">
+            <div class="handloom-name">{{ block.settings.product.title }}</div>
+          </div>
+        {% else %}
+          <img class="handloom-image" src="{{ block.settings.image | img_url: '900x' }}">
+          <div class="handloom-content">
+            <div class="handloom-name">{{ block.settings.name }}</div>
+          </div>
+        {% endif %}
+
+        <div class="handloom-content">
+          <div class="handloom-story">{{ block.settings.story }}</div>
+          <div class="handloom-tag">{{ block.settings.tag }}</div>
+          <button class="handloom-btn">{{ section.settings.button_text }}</button>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Handloom Heritage PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Handloom Heritage",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Celebrating India's weaving traditions and craftsmanship",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Explore Heritage",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Heritage Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Shopify Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fallback Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "textarea",
+          "id": "story",
+          "label": "Craft Story"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Heritage Tag (e.g. Banarasi / Kanchipuram)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Handloom Heritage PRO"
+    }
+  ]
+}
+{% endschema %}

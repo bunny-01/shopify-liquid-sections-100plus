@@ -1,0 +1,163 @@
+{% stylesheet %}
+.why-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 22px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.why-glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.why-container {
+  position: relative;
+  z-index: 2;
+}
+
+.why-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.why-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.why-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 14px;
+  transition: 0.3s;
+}
+
+.why-card:hover {
+  border-color: #d4af37;
+  transform: translateY(-3px);
+}
+
+.why-icon {
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: #d4af37;
+}
+
+.why-text {
+  font-size: 13px;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.why-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.why-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .why-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="why-section">
+
+  <div class="why-glow"></div>
+
+  <div class="why-container">
+
+    <div class="why-title">{{ section.settings.title }}</div>
+    <div class="why-subtitle">{{ section.settings.subtitle }}</div>
+
+    <div class="why-grid">
+
+      {% for block in section.blocks %}
+        <div class="why-card">
+          <div class="why-icon">✔</div>
+          <div class="why-text">{{ block.settings.point }}</div>
+        </div>
+      {% endfor %}
+
+    </div>
+
+    <button class="why-btn">{{ section.settings.button_text }}</button>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Why Choose Us PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Why Choose Us",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "What makes us different from others",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop With Confidence",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Benefit Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "point",
+          "label": "Point Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Why Choose Us PRO"
+    }
+  ]
+}
+{% endschema %}

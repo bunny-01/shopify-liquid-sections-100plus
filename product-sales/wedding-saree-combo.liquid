@@ -1,0 +1,181 @@
+{% stylesheet %}
+.wedding-wrap {
+  padding: 22px;
+  background: linear-gradient(135deg, #1a0000, #000);
+  color: #fff;
+  border-radius: 18px;
+  margin: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wedding-badge {
+  display: inline-block;
+  background: gold;
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.wedding-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.wedding-sub {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+
+.wedding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.wedding-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.wedding-card:hover {
+  transform: translateY(-4px);
+  border-color: gold;
+}
+
+.wedding-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.wedding-info {
+  padding: 10px;
+}
+
+.wedding-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wedding-price {
+  font-size: 13px;
+  color: gold;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.wedding-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wedding-countdown {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px dashed gold;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media(min-width:768px){
+  .wedding-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="wedding-wrap">
+
+  <div class="wedding-badge">{{ section.settings.badge }}</div>
+
+  <div class="wedding-title">{{ section.settings.title }}</div>
+  <div class="wedding-sub">{{ section.settings.subtitle }}</div>
+
+  <div class="wedding-grid">
+    {% for block in section.blocks %}
+      <div class="wedding-card">
+        <img src="{{ block.settings.image | img_url: '600x' }}">
+        <div class="wedding-info">
+          <div class="wedding-name">{{ block.settings.name }}</div>
+          <div class="wedding-price">₹{{ block.settings.price }}</div>
+          <button class="wedding-btn">{{ section.settings.button_text }}</button>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="wedding-countdown">
+    ⏳ Limited Wedding Season Offer – {{ section.settings.offer_text }}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Wedding Saree Combo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "default": "BRIDAL COLLECTION",
+      "label": "Badge Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Wedding Saree Combos",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Premium bridal sarees curated for your special day",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Shop Now",
+      "label": "Button Text"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "default": "Extra 20% OFF today",
+      "label": "Offer Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "price", "label": "Price" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    { "name": "Wedding Saree Combo" }
+  ]
+}
+{% endschema %}

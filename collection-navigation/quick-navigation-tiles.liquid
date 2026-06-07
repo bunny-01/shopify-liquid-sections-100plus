@@ -1,0 +1,144 @@
+{% stylesheet %}
+.qn-section {
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.qn-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.qn-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.qn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.qn-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-decoration: none;
+  background: linear-gradient(135deg, #111, #333);
+  color: #fff;
+  border-radius: 18px;
+  height: 110px;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.qn-card:hover {
+  transform: scale(1.05);
+}
+
+.qn-icon {
+  font-size: 20px;
+}
+
+.qn-label {
+  font-size: 13px;
+  font-weight: 900;
+  margin-top: 6px;
+}
+
+.qn-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #d4af37;
+  color: #000;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+@media(min-width:768px){
+  .qn-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="qn-section">
+
+  <div class="qn-title">{{ section.settings.title }}</div>
+  <div class="qn-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="qn-grid">
+
+    {% for block in section.blocks %}
+
+      <a href="{{ block.settings.link }}" class="qn-card">
+
+        <div class="qn-badge">GO</div>
+
+        <div class="qn-icon">{{ block.settings.icon }}</div>
+        <div class="qn-label">{{ block.settings.title }}</div>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Quick Navigation PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Quick Navigation",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Jump instantly to what you want",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji or symbol)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Page Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Quick Navigation PRO"
+    }
+  ]
+}
+{% endschema %}

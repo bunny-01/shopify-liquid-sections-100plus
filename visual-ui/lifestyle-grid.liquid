@@ -1,0 +1,160 @@
+{% stylesheet %}
+.life-section {
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 26px;
+  margin: 12px;
+  color: #111;
+}
+
+.life-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.life-subtitle {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+.life-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.life-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 260px;
+}
+
+.life-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.life-item:hover img {
+  transform: scale(1.05);
+}
+
+.life-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  color: #fff;
+}
+
+.life-text {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.life-tag {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.life-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #d4af37;
+  color: #000;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+@media(min-width:768px){
+  .life-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="life-section">
+
+  <div class="life-title">{{ section.settings.title }}</div>
+  <div class="life-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="life-grid">
+
+    {% for block in section.blocks %}
+      <div class="life-item">
+
+        <div class="life-badge">LIFESTYLE</div>
+
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | img_url: '1200x' }}">
+        {% endif %}
+
+        <div class="life-overlay">
+          <div class="life-text">{{ block.settings.title }}</div>
+          <div class="life-tag">{{ block.settings.tag }}</div>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Lifestyle Grid PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Lifestyle Moments",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "See how our sarees fit into real life elegance",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "life",
+      "name": "Lifestyle Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lifestyle Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Scene Title"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Lifestyle Grid PRO"
+    }
+  ]
+}
+{% endschema %}

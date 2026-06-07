@@ -1,0 +1,138 @@
+{% stylesheet %}
+.ai-section {
+  padding: 28px;
+  background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.ai-header {
+  margin-bottom: 18px;
+}
+
+.ai-title {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.ai-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.ai-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+}
+
+.ai-img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.ai-info {
+  flex: 1;
+}
+
+.ai-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.ai-tag {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.ai-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+}
+
+{% endstylesheet %}
+
+<div class="ai-section">
+
+  <div class="ai-header">
+    <div class="ai-title">{{ section.settings.title }}</div>
+    <div class="ai-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="ai-grid">
+
+    {% assign recommended = collections[section.settings.collection].products | limit: 5 %}
+
+    {% for product in recommended %}
+
+      <div class="ai-card">
+
+        {% if product.featured_image %}
+          <img class="ai-img" src="{{ product.featured_image | img_url: '300x' }}">
+        {% endif %}
+
+        <div class="ai-info">
+          <div class="ai-name">{{ product.title }}</div>
+          <div class="ai-tag">{{ product.type }}</div>
+          <div class="ai-badge">AI PICK</div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "AI Recommendation Engine PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "AI Picks For You",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Personalized saree suggestions based on your style",
+      "label": "Subtitle"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Product Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Recommendation Engine PRO"
+    }
+  ]
+}
+{% endschema %}

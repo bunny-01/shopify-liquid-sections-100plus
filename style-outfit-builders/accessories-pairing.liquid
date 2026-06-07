@@ -1,0 +1,208 @@
+{% stylesheet %}
+.acc-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 24px;
+  margin: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.acc-glow {
+  position: absolute;
+  top: -140px;
+  left: -140px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(212,175,55,0.18), transparent);
+  filter: blur(60px);
+}
+
+.acc-header {
+  margin-bottom: 18px;
+}
+
+.acc-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.acc-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.acc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.acc-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.acc-card:hover {
+  transform: translateY(-6px);
+  border-color: #d4af37;
+  box-shadow: 0 15px 40px rgba(212,175,55,0.15);
+}
+
+.acc-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.acc-content {
+  padding: 14px;
+}
+
+.acc-name {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.acc-desc {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.acc-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(212,175,55,0.15);
+  color: #d4af37;
+  border: 1px solid rgba(212,175,55,0.25);
+}
+
+.acc-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.acc-btn:hover {
+  transform: scale(1.02);
+}
+
+@media(min-width:768px){
+  .acc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="acc-section">
+
+  <div class="acc-glow"></div>
+
+  <div class="acc-header">
+    <div class="acc-title">{{ section.settings.title }}</div>
+    <div class="acc-subtitle">{{ section.settings.subtitle }}</div>
+  </div>
+
+  <div class="acc-grid">
+
+    {% for block in section.blocks %}
+      <div class="acc-card">
+
+        {% if block.settings.image != blank %}
+          <img class="acc-image" src="{{ block.settings.image | img_url: '900x' }}">
+        {% endif %}
+
+        <div class="acc-content">
+
+          <div class="acc-name">{{ block.settings.title }}</div>
+          <div class="acc-desc">{{ block.settings.description }}</div>
+
+          <div class="acc-tag">{{ block.settings.tag }}</div>
+
+          <button class="acc-btn">{{ section.settings.button_text }}</button>
+
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Accessories Pairing PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Complete Your Look",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Add matching accessories to enhance your outfit",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Add to Look",
+      "label": "Button Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accessory",
+      "name": "Accessory Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Accessory Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Accessory Name (Bag / Jewelry / Footwear)"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Style Tag (Luxury / Festive / Bridal)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Accessories Pairing PRO"
+    }
+  ]
+}
+{% endschema %} 

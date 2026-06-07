@@ -1,0 +1,79 @@
+{% stylesheet %}
+.quick-buy-wrapper {
+  margin-top: 10px;
+}
+
+.quick-buy-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(90deg, #111, #333);
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+.quick-buy-btn:hover {
+  transform: scale(1.02);
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+}
+
+.quick-buy-sub {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-top: 6px;
+  text-align: center;
+}
+
+@media(min-width:768px){
+  .quick-buy-btn {
+    padding: 14px;
+  }
+}
+{% endstylesheet %}
+
+<div class="quick-buy-wrapper">
+
+  {% form 'product', product %}
+    
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+    <button type="submit" class="quick-buy-btn">
+      {{ section.settings.button_text }}
+    </button>
+
+  {% endform %}
+
+  <div class="quick-buy-sub">
+    {{ section.settings.sub_text }}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Quick Buy Button PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Quick Buy Now",
+      "label": "Button Text"
+    },
+    {
+      "type": "text",
+      "id": "sub_text",
+      "default": "Fast checkout • Limited stock • Secure payment",
+      "label": "Sub Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick Buy Button PRO"
+    }
+  ]
+}
+{% endschema %}

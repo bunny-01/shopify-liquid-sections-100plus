@@ -1,0 +1,76 @@
+{% stylesheet %}
+.ocho-wrapper {
+  margin-top: 12px;
+}
+
+.ocho-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(90deg, #d4af37, #ffcc70);
+  color: #000;
+  transition: 0.2s ease;
+}
+
+.ocho-btn:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+.ocho-sub {
+  font-size: 11px;
+  opacity: 0.6;
+  text-align: center;
+  margin-top: 6px;
+}
+{% endstylesheet %}
+
+<div class="ocho-wrapper">
+
+  {% form 'product', product, action: '/cart/add' %}
+    
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+    <button 
+      type="submit"
+      class="ocho-btn"
+      formaction="/checkout"
+    >
+      {{ section.settings.button_text }}
+    </button>
+
+  {% endform %}
+
+  <div class="ocho-sub">
+    {{ section.settings.sub_text }}
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "One Click Checkout PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "default": "Buy Now & Checkout",
+      "label": "Button Text"
+    },
+    {
+      "type": "text",
+      "id": "sub_text",
+      "default": "Secure checkout • Fast delivery • Limited stock",
+      "label": "Sub Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "One Click Checkout PRO"
+    }
+  ]
+}
+{% endschema %}

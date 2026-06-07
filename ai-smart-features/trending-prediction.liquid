@@ -1,0 +1,174 @@
+{% stylesheet %}
+.tp-section {
+  padding: 28px;
+  background: #0b0b0b;
+  color: #fff;
+  border-radius: 26px;
+  margin: 12px;
+}
+
+.tp-title {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.tp-subtitle {
+  font-size: 13px;
+  opacity: 0.75;
+  margin-top: 6px;
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tp-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  align-items: center;
+}
+
+.tp-img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.tp-info {
+  flex: 1;
+}
+
+.tp-name {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.tp-tag {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.tp-badge {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  background: #ff3b3b;
+  color: #fff;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tp-btn {
+  margin-top: 8px;
+  display: inline-block;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #d4af37;
+  color: #000;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.tp-meter {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.tp-fill {
+  height: 100%;
+  width: 70%;
+  background: linear-gradient(90deg, #ff3b3b, #ffb800);
+}
+
+@media(min-width:768px){
+  .tp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+{% endstylesheet %}
+
+<div class="tp-section">
+
+  <div class="tp-title">{{ section.settings.title }}</div>
+  <div class="tp-subtitle">{{ section.settings.subtitle }}</div>
+
+  <div class="tp-grid">
+
+    {% assign trending = collections[section.settings.collection].products | limit: 6 %}
+
+    {% for product in trending %}
+
+      <div class="tp-card">
+
+        {% if product.featured_image %}
+          <img class="tp-img" src="{{ product.featured_image | img_url: '300x' }}">
+        {% endif %}
+
+        <div class="tp-info">
+
+          <div class="tp-name">{{ product.title }}</div>
+          <div class="tp-tag">{{ product.type }}</div>
+
+          <div class="tp-badge">🔥 RISING TREND</div>
+
+          <div class="tp-meter">
+            <div class="tp-fill"></div>
+          </div>
+
+          <a href="{{ product.url }}" class="tp-btn">
+            Buy Early
+          </a>
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Trending Prediction PRO",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Trending Soon",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "AI predicting future best-selling sarees",
+      "label": "Subtitle"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Trending Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trending Prediction PRO"
+    }
+  ]
+}
+{% endschema %}

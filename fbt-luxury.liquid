@@ -1,0 +1,99 @@
+<div class="lux-fbt">
+  <h2>✨ {{ section.settings.title }}</h2>
+  <p>{{ section.settings.subtitle }}</p>
+
+  <div class="lux-grid">
+    {% for block in section.blocks %}
+      {% assign product = all_products[block.settings.product] %}
+
+      <div class="lux-card">
+        <img src="{{ product.featured_image | img_url: '400x' }}">
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.price | money }}</p>
+
+        <input type="checkbox"
+               class="lux-check"
+               data-id="{{ product.selected_or_first_available_variant.id }}"
+               data-price="{{ product.price }}"
+               checked>
+      </div>
+    {% endfor %}
+  </div>
+
+  <h3>Total: <span id="luxTotal">₹0</span></h3>
+  <button onclick="addLux()">Add Luxury Set</button>
+</div>
+
+<script>
+let luxItems=[];
+
+function calcLux(){
+  let total=0;
+  luxItems=[];
+
+  document.querySelectorAll(".lux-check").forEach(el=>{
+    if(el.checked){
+      total+=parseInt(el.dataset.price);
+      luxItems.push({id:el.dataset.id,quantity:1});
+    }
+  });
+
+  document.getElementById("luxTotal").innerText="₹"+(total/100);
+}
+
+document.querySelectorAll(".lux-check").forEach(e=>e.addEventListener("change",calcLux));
+calcLux();
+
+function addLux(){
+  fetch('/cart/add.js',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({items:luxItems})
+  }).then(()=>window.location='/cart');
+}
+</script>
+
+<style>
+.lux-fbt{padding:40px;background:#faf7f5}
+.lux-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.lux-card{border:1px solid #ddd;padding:15px;border-radius:12px;background:white;text-align:center}
+.lux-card img{width:100%;border-radius:10px}
+</style>
+
+{% schema %}
+{
+  "name": "Luxury Frequently Bought Together",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Complete Your Luxury Look"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Perfect saree combinations for weddings & occasions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury FBT"
+    }
+  ]
+}
+{% endschema %}
